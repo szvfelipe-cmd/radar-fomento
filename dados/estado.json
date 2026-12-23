@@ -1,30 +1,30 @@
 {
  "finep": {
   "total_na_fonte": 481,
-  "ultimo_sucesso": "2026-12-23T16:46-03:00",
-  "ultima_tentativa": "2026-12-23T16:46-03:00",
+  "ultimo_sucesso": "2026-12-23T17:04-03:00",
+  "ultima_tentativa": "2026-12-23T17:04-03:00",
   "erro": null,
   "revisar": []
  },
  "embrapii": {
   "total_na_fonte": 36,
-  "ultimo_sucesso": "2026-12-23T16:46-03:00",
-  "ultima_tentativa": "2026-12-23T16:46-03:00",
+  "ultimo_sucesso": "2026-12-23T17:04-03:00",
+  "ultima_tentativa": "2026-12-23T17:04-03:00",
   "erro": null,
   "revisar": []
  },
  "fapesb": {
   "total_na_fonte": 46,
-  "ultimo_sucesso": "2026-12-23T16:46-03:00",
-  "ultima_tentativa": "2026-12-23T16:46-03:00",
+  "ultimo_sucesso": "2026-12-23T17:04-03:00",
+  "ultima_tentativa": "2026-12-23T17:04-03:00",
   "erro": null,
   "revisar": []
  },
  "senai": {
   "total_na_fonte": 81,
-  "ultimo_sucesso": "2026-12-23T16:37-03:00",
-  "ultima_tentativa": "2026-12-23T16:46-03:00",
-  "erro": "ConnectionError: HTTPSConnectionPool(host='www.portaldaindustria.com.br', port=443): Max retries exceeded with url: /canais/plataforma-inovacao-para-industria/categoria/categoria-chamada-tecnica-sesi-senai-evolucao-da-e/ (Caused by ReadTimeoutError(\"HTTPSConnectionPool(host='www.portaldaindustria.co",
+  "ultimo_sucesso": "2026-12-23T17:04-03:00",
+  "ultima_tentativa": "2026-12-23T17:04-03:00",
+  "erro": null,
   "revisar": []
  }
 }
