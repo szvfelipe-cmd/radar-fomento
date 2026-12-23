@@ -3,15 +3,51 @@
 > Este arquivo é lido automaticamente pelo Claude Code no início de cada sessão.
 
 ## Situação atual
-- [x] CLAUDE.md criado
-- [ ] Plano aprovado pelo usuário
-- [ ] FINEP: investigar o site e escrever a captura (sem IA)
-- [ ] EMBRAPII, BNDES, CNPq, FAPESB (uma por vez)
-- [ ] Classificação com IA (o usuário vai configurar a chave do Gemini no computador dele; não pedir antes disso)
-- [ ] Painel, agendamento semanal e alerta de falha
-- [ ] Script da edição quinzenal
+Ordem aprovada pelo usuário em 23/12/2026:
+- [x] Plano revisado aprovado
+- [x] 1. FINEP: captura sem IA
+- [ ] 2. Testar o agendamento semanal no GitHub Actions (ver se os sites bloqueiam os servidores do GitHub)
+- [ ] 3. EMBRAPII
+- [ ] 4. Classificação com IA (o usuário configura a chave do Gemini no computador dele; não pedir antes disso)
+- [ ] 5. Curadoria em arquivo separado e primeiro rascunho da edição do LinkedIn
+- [ ] 6. Painel público
+- [ ] 7. FAPESB, BNDES, SENAI e CNPq, uma por vez
 
 Atualize esta lista ao concluir cada etapa.
+
+## Decisões aprovadas (valem mais que a especificação abaixo quando houver conflito)
+1. Curadoria em `dados/curadoria.csv`, que a captura lê mas nunca sobrescreve. **Ainda não implementado**: por enquanto, edições no `editais.csv` se perdem na próxima captura.
+2. O edital é reconhecido primeiro por `id_fonte` (número no site de origem) e só depois pela chave.
+3. O painel calcula "aberto/encerrado" e "fecha em breve" na hora da visita, a partir do prazo.
+4. Zero editais ou queda de mais da metade conta como falha. Uma fonte com erro não para as outras nem apaga dados.
+5. IA em uma etapa só, no lugar da triagem em 2 etapas. O plano gratuito limita o número de chamadas.
+6. Na edição do LinkedIn, "fecha em breve" usa 30 dias. No painel, 15.
+7. Mudanças de prazo ficam em `historico_prazo`. Prorrogação é notícia.
+8. Campo `revisado` e aviso no painel de que o resumo foi feito por IA.
+9. Antes de escrever cada conector, avaliar: BNDES (uma lista manual pode bastar), CNPq (muita bolsa acadêmica), EMBRAPII (chamadas podem ser para credenciar unidades, não para empresas).
+
+## Como rodar
+- Instalar: `pip install -r requirements.txt`
+- Capturar tudo: `python -m radar.capturar` (ou só uma fonte: `python -m radar.capturar finep`)
+- Testes: `python -m unittest discover tests`
+
+## Organização do código
+- `radar/conectores/`: um arquivo por fonte, com `ORGAO` e `capturar()`. É encontrado automaticamente.
+- `radar/modelo.py`: campos do registro e regra de status.
+- `radar/deduplicar.py`: junta o novo com o guardado.
+- `radar/armazenamento.py`: lê e grava `dados/`.
+- `dados/editais.json` (principal), `editais.csv` (planilha), `textos.json` (texto completo, para a IA), `estado.json` (saúde de cada fonte).
+- Campo vazio (`null`) significa "ainda não sabemos". Editais encerrados publicados há mais de 2 anos não entram.
+
+## O que descobrimos da FINEP
+- Paginar até `lastPage`: são 481 chamadas, mais do que cabe numa página de 250.
+- `situacao` = "aberta" não é confiável. Das 26 "abertas" guardadas em 23/12/2026, só 4 ainda recebiam propostas. O prazo decide.
+- A hora do prazo vem marcada como UTC, mas já é horário de Brasília. Não converter.
+- Sem prazo e sem fluxo contínuo: conta como aberto só por 180 dias, com aviso no campo `conferir`.
+- Página pública: `https://www.finep.gov.br/e/chamada-publica/222684/{id}`.
+- `regiao` é quase sempre "Todo Brasil", mesmo em chamada regional. A IA deve definir abrangência e `regiao_nordeste` pelo texto.
+- Há prazos intermediários só no texto (ex.: cadastro prévio).
+- As linhas permanentes de crédito não estão na API. Ficam em https://www.finep.gov.br/financiamento-via-credito. Falta decidir como incluir.
 
 ## Quem sou eu
 Sou engenheiro químico e trabalho com inovação na indústria. Não sou programador. Explique cada passo como se eu fosse iniciante, e me diga sempre o que eu devo fazer do meu lado (criar conta, colar chave, clicar em algo). Use frases curtas e diretas, em português.
@@ -124,10 +160,3 @@ Um script que gera o rascunho da edição quinzenal em Markdown:
 - lista "fecha em breve"
 - seção Bahia/Nordeste
 - espaço em branco para eu escrever a leitura estratégica
-
-## Ajustes propostos pelo Claude (AGUARDANDO aprovação do usuário)
-Não fazem parte da especificação original. Só aplicar depois do ok.
-1. Curadoria em arquivo separado (`curadoria.csv`), que a captura lê mas nunca sobrescreve. O CSV exportado é regravado a cada captura e apagaria as edições manuais.
-2. Guardar também `id_fonte` (o número interno do edital no site de origem, quando existir) e reconhecer o edital primeiro por ele. Se o órgão corrigir o título, a chave por título criaria uma duplicata.
-3. Calcular "aberto/encerrado" e "fecha em breve" no painel, na hora da visita, a partir do prazo. A captura é semanal e o status gravado pode ficar velho.
-4. Tratar como falha uma fonte que devolve zero editais ou queda brusca. Uma fonte com erro não impede as outras de rodar nem apaga os dados anteriores dela.
