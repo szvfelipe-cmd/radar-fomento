@@ -14,13 +14,14 @@ O usuário pediu: não perder nenhuma informação e não trazer informação qu
 Ordem aprovada pelo usuário em 23/12/2026:
 - [x] Plano revisado aprovado
 - [x] 1. FINEP: captura sem IA
-- [x] 2. Agendamento no GitHub Actions: testado em 23/12/2026, a FINEP aceita os servidores do GitHub. Falta o usuário confirmar o aviso de falha por e-mail
+- [x] 2. Agendamento no GitHub Actions: testado em 23/12/2026, a FINEP aceita os servidores do GitHub. Aviso de falha por e-mail ligado pelo usuário
 - [x] 3. EMBRAPII: captura sem IA
 - [ ] 4. Classificação com IA (o usuário configura a chave do Gemini no computador dele; não pedir antes disso)
 - [ ] 5. Curadoria em arquivo separado e primeiro rascunho da edição do LinkedIn
 - [ ] 6. Painel público
 - [x] 7a. FAPESB: captura sem IA (adiantada a pedido do usuário)
-- [ ] 7b. BNDES, SENAI e CNPq, uma por vez
+- [x] 7b. Crédito: 22 linhas da FINEP e do BNDES, em categoria separada
+- [ ] 7c. SENAI e CNPq, uma por vez. Depois, crédito do Banco do Nordeste e da Desenbahia (exige liberar os sites)
 
 Atualize esta lista ao concluir cada etapa.
 
@@ -35,10 +36,20 @@ Atualize esta lista ao concluir cada etapa.
 8. Campo `revisado` e aviso no painel de que o resumo foi feito por IA.
 9. Antes de escrever cada conector, avaliar: BNDES (uma lista manual pode bastar), CNPq (muita bolsa acadêmica), EMBRAPII (chamadas podem ser para credenciar unidades, não para empresas).
 10. Captura 2 vezes por semana (segunda e quinta, 6h17), no lugar de 1. A captura não usa IA nem gasta tokens. Arquivo: `.github/workflows/captura.yml`.
+11. Crédito é uma categoria separada dos editais, com aba própria no painel. Não guarda taxa de juros. Na edição do LinkedIn, só entra quando houver novidade ou em edição especial. Chamadas do BNDES para gestores de fundos ficam de fora.
+
+## Crédito (`radar/credito.py`)
+- A lista é mantida à mão em `radar/linhas_credito.json`. O robô não descobre linhas novas: rever a lista a cada 3 meses.
+- Cada linha tem `provas`: frases copiadas da página oficial. O robô confere 2 vezes por semana se elas continuam lá. Se uma sumir, a linha vai para `conferir` e o GitHub avisa por e-mail até a lista ser corrigida.
+- Ao mudar um dado da lista, trocar também a prova.
+- `alerta_ate`: quando a data passa, o alerta sai do ar e a linha pede conferência. O aviso da taxa TR do Mais Inovação vence em 31/12/2026: **esperar esse e-mail no início de janeiro** e reler a página do programa.
+- `temas` vazio na lista de crédito significa que a linha serve a qualquer tema.
+- Resultado: `dados/credito.json` e `dados/credito.csv`.
 
 ## Como rodar
 - Instalar: `pip install -r requirements.txt`
 - Capturar tudo: `python -m radar.capturar` (ou só uma fonte: `python -m radar.capturar finep`)
+- Conferir o crédito: `python -m radar.credito`
 - Testes: `python -m unittest discover tests`
 
 ## Organização do código
@@ -57,7 +68,7 @@ Atualize esta lista ao concluir cada etapa.
 - Página pública: `https://www.finep.gov.br/e/chamada-publica/222684/{id}`.
 - `regiao` é quase sempre "Todo Brasil", mesmo em chamada regional. Por isso "Todo Brasil" não é gravado. A IA deve definir abrangência e `regiao_nordeste` pelo texto.
 - Há prazos intermediários só no texto (ex.: cadastro prévio).
-- As linhas permanentes de crédito não estão na API. Ficam em https://www.finep.gov.br/financiamento-via-credito. Falta decidir como incluir.
+- As linhas permanentes de crédito não estão na API. Ficam em https://www.finep.gov.br/financiamento-via-credito. Entraram na categoria Crédito.
 
 ## O que descobrimos da EMBRAPII (conector em `radar/conectores/embrapii.py`)
 - Lista: usar https://embrapii.org.br/chamadas_publicas-sitemap.xml (36 chamadas). A página /transparencia/ mostra só 34 delas. O conector soma as duas listas.
@@ -81,7 +92,7 @@ Atualize esta lista ao concluir cada etapa.
 - Resultado publicado na página é sinal de que as inscrições acabaram.
 - Perfil: muita bolsa e apoio acadêmico. Editais para empresas existem (Centelha, subvenção), mas são minoria.
 
-## O que descobrimos do BNDES (investigado em 23/12/2026; conector ainda não escrito)
+## O que descobrimos do BNDES (investigado em 23/12/2026; as linhas de crédito estão em `radar/linhas_credito.json`)
 - Não achamos um índice único nem API com as linhas atuais. A página "Financiamentos" monta a lista por JavaScript. A planilha de dados abertos (`politicas-operacionais`) está parada desde 07/10/2025: não usar.
 - Endereço das páginas: `https://www.bndes.gov.br/wps/portal/site/home?1dmy&urile=wcm%3apath%3a%2Fbndes_institucional%2Fhome%2F` + caminho codificado.
 - **Página inexistente devolve código 200 com a página inicial.** Conferir sempre o título; o da inicial é "BNDES - O banco nacional do desenvolvimento".

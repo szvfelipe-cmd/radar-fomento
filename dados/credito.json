@@ -1,0 +1,631 @@
+[
+ {
+  "id": "finep-apoio-direto",
+  "orgao": "FINEP",
+  "programa": "Crédito direto",
+  "nome": "Finep Apoio Direto à Inovação",
+  "para_que": "Planos de inovação da empresa: P&D, compra de tecnologia, máquinas e produção pioneira",
+  "quem_pode": "Empresas brasileiras e outras entidades privadas com receita bruta acima de R$ 90 milhões e patrimônio líquido acima de R$ 86 milhões",
+  "valor": "A partir de R$ 30 milhões",
+  "como_pedir": "Direto na FINEP",
+  "temas": [],
+  "foco_industria": true,
+  "vantagem_nordeste": "A FINEP pode financiar até 100% do projeto no Nordeste",
+  "alerta": null,
+  "link_publico": "https://www.finep.gov.br/financiamento-via-credito",
+  "provas": [
+   "com ROB superior a R$ 90 milhões e patrimônio líquido superior a R$ 86 milhões",
+   "A partir de R$ 30 milhões",
+   "Direta, na qual a Finep realiza",
+   "Finep Apoio Direto à Inovação",
+   "Aquisição externa de P&D",
+   "Produção Pioneira",
+   "Para projetos/PEIs localizados nas regiões Norte, Nordeste e Centro-Oeste e nas respectivas áreas de abrangência das Agências de Desenvolvimento Regional, a participação da Finep poderá ser de até 100%"
+  ],
+  "conferir": null,
+  "verificado_em": "2026-12-23",
+  "mudou_em": null,
+  "hash_pagina": "ca3942bfe06a0ddb"
+ },
+ {
+  "id": "finep-difusao-tecnologica",
+  "orgao": "FINEP",
+  "programa": "Crédito direto",
+  "nome": "Difusão Tecnológica para Inovação",
+  "para_que": "Compra de máquinas, equipamentos, serviços, informática e automação para modernizar a empresa",
+  "quem_pode": "Empresas brasileiras e outras entidades privadas com receita bruta acima de R$ 90 milhões e patrimônio líquido acima de R$ 86 milhões",
+  "valor": "A partir de R$ 30 milhões",
+  "como_pedir": "Direto na FINEP",
+  "temas": [
+   4,
+   5
+  ],
+  "foco_industria": true,
+  "vantagem_nordeste": "Linha exclusiva para Norte, Nordeste e Centro-Oeste",
+  "alerta": null,
+  "link_publico": "https://www.finep.gov.br/financiamento-via-credito",
+  "provas": [
+   "com ROB superior a R$ 90 milhões e patrimônio líquido superior a R$ 86 milhões",
+   "A partir de R$ 30 milhões",
+   "Direta, na qual a Finep realiza",
+   "Difusão Tecnológica pra Inovação",
+   "aquisição de máquinas, equipamentos, serviços, bens de informática e automação",
+   "Esta linha está disponível apenas para projetos e PEIs localizados nas regiões Norte, Nordeste e Centro-Oeste"
+  ],
+  "conferir": null,
+  "verificado_em": "2026-12-23",
+  "mudou_em": null,
+  "hash_pagina": "ca3942bfe06a0ddb"
+ },
+ {
+  "id": "finep-mais-inovacao",
+  "orgao": "FINEP",
+  "programa": "Crédito direto",
+  "nome": "Finep Mais Inovação",
+  "para_que": "Planos com alto grau de inovação e de relevância para o setor, ligados à Nova Indústria Brasil",
+  "quem_pode": "Empresas brasileiras e outras entidades privadas com receita bruta acima de R$ 90 milhões e patrimônio líquido acima de R$ 86 milhões",
+  "valor": "A partir de R$ 30 milhões",
+  "como_pedir": "Direto na FINEP",
+  "temas": [],
+  "foco_industria": true,
+  "vantagem_nordeste": "A FINEP pode financiar até 100% do projeto no Nordeste",
+  "alerta": null,
+  "link_publico": "https://www.finep.gov.br/financiamento-via-credito",
+  "provas": [
+   "com ROB superior a R$ 90 milhões e patrimônio líquido superior a R$ 86 milhões",
+   "A partir de R$ 30 milhões",
+   "Direta, na qual a Finep realiza",
+   "elevado grau de inovação e de relevância para o setor econômico beneficiado",
+   "poderá ser de até 100% para projetos/PEIs localizados nas regiões Norte, Nordeste e Centro-Oeste"
+  ],
+  "conferir": null,
+  "verificado_em": "2026-12-23",
+  "mudou_em": null,
+  "hash_pagina": "ca3942bfe06a0ddb"
+ },
+ {
+  "id": "finep-pre-investimento",
+  "orgao": "FINEP",
+  "programa": "Crédito direto",
+  "nome": "Finep Pré-Investimento",
+  "para_que": "Estudos de viabilidade, geológicos e ambientais, e projetos básico e executivo",
+  "quem_pode": "Empresas brasileiras e outras entidades privadas com receita bruta acima de R$ 90 milhões e patrimônio líquido acima de R$ 86 milhões",
+  "valor": "A partir de R$ 30 milhões",
+  "como_pedir": "Direto na FINEP",
+  "temas": [],
+  "foco_industria": true,
+  "vantagem_nordeste": "A FINEP pode financiar até 90% no Nordeste; nas demais regiões, até 70%",
+  "alerta": null,
+  "link_publico": "https://www.finep.gov.br/financiamento-via-credito",
+  "provas": [
+   "com ROB superior a R$ 90 milhões e patrimônio líquido superior a R$ 86 milhões",
+   "A partir de R$ 30 milhões",
+   "Direta, na qual a Finep realiza",
+   "estudos de viabilidade técnica e econômica, geológicos, de impacto ambiental",
+   "A participação da Finep poderá ser de até 90% para projetos/PEIs localizados nas regiões Norte, Nordeste e Centro-Oeste",
+   "Até 70%"
+  ],
+  "conferir": null,
+  "verificado_em": "2026-12-23",
+  "mudou_em": null,
+  "hash_pagina": "ca3942bfe06a0ddb"
+ },
+ {
+  "id": "finep-telecom",
+  "orgao": "FINEP",
+  "programa": "Crédito direto",
+  "nome": "Finep Direto Telecom",
+  "para_que": "Inovação e modernização no setor de telecomunicações",
+  "quem_pode": "Empresas brasileiras e outras entidades privadas com receita bruta acima de R$ 90 milhões e patrimônio líquido acima de R$ 86 milhões",
+  "valor": "A partir de R$ 30 milhões",
+  "como_pedir": "Direto na FINEP",
+  "temas": [
+   8
+  ],
+  "foco_industria": false,
+  "vantagem_nordeste": null,
+  "alerta": null,
+  "link_publico": "https://www.finep.gov.br/financiamento-via-credito",
+  "provas": [
+   "com ROB superior a R$ 90 milhões e patrimônio líquido superior a R$ 86 milhões",
+   "A partir de R$ 30 milhões",
+   "Direta, na qual a Finep realiza",
+   "Finep Direto Telecom",
+   "de interesse do setor de telecomunicações"
+  ],
+  "conferir": null,
+  "verificado_em": "2026-12-23",
+  "mudou_em": null,
+  "hash_pagina": "ca3942bfe06a0ddb"
+ },
+ {
+  "id": "finep-inovacred",
+  "orgao": "FINEP",
+  "programa": "Crédito por agentes",
+  "nome": "Finep Inovacred",
+  "para_que": "Criar produtos ou processos novos, ou melhorar bastante os que já existem",
+  "quem_pode": "Empresas com receita bruta abaixo de R$ 300 milhões. Acima disso, só com projetos no Norte, Nordeste e Centro-Oeste",
+  "valor": "Até R$ 30 milhões",
+  "como_pedir": "Por banco ou agência de fomento credenciado",
+  "temas": [],
+  "foco_industria": true,
+  "vantagem_nordeste": "Empresas de grande porte só são atendidas no Norte, Nordeste e Centro-Oeste",
+  "alerta": null,
+  "link_publico": "https://www.finep.gov.br/credito-operado-por-agentes",
+  "provas": [
+   "com ROB inferior a R$ 300 milhões",
+   "Empresas com ROB superior a R$ 300 milhões podem ser apoiadas com projetos",
+   "Até R$ 30 milhões",
+   "os agentes financeiros se responsabilizam pelas atividades de fomento",
+   "desenvolvimento de novos produtos ou processos, bem como o aprimoramento significativo dos já existentes",
+   "Empresas de porte grande apenas para as regiões Norte, Nordeste e Centro-Oeste"
+  ],
+  "conferir": null,
+  "verificado_em": "2026-12-23",
+  "mudou_em": null,
+  "hash_pagina": "f3c11e9a1f09c7d2"
+ },
+ {
+  "id": "finep-inovacred-40",
+  "orgao": "FINEP",
+  "programa": "Crédito por agentes",
+  "nome": "Finep Inovacred 4.0",
+  "para_que": "Implantar soluções de digitalização da indústria 4.0, feitas por integradora credenciada pela FINEP",
+  "quem_pode": "Empresas com receita bruta abaixo de R$ 300 milhões. Acima disso, só com projetos no Norte, Nordeste e Centro-Oeste",
+  "valor": "Até R$ 30 milhões",
+  "como_pedir": "Por banco ou agência de fomento credenciado",
+  "temas": [
+   4
+  ],
+  "foco_industria": true,
+  "vantagem_nordeste": "Empresas de grande porte só são atendidas no Norte, Nordeste e Centro-Oeste",
+  "alerta": null,
+  "link_publico": "https://www.finep.gov.br/credito-operado-por-agentes",
+  "provas": [
+   "com ROB inferior a R$ 300 milhões",
+   "Empresas com ROB superior a R$ 300 milhões podem ser apoiadas com projetos",
+   "Até R$ 30 milhões",
+   "os agentes financeiros se responsabilizam pelas atividades de fomento",
+   "Finep Inovacred 4.0",
+   "integradora credenciada pela Finep",
+   "Empresas de porte grande apenas para as regiões Norte, Nordeste e Centro-Oeste"
+  ],
+  "conferir": null,
+  "verificado_em": "2026-12-23",
+  "mudou_em": null,
+  "hash_pagina": "f3c11e9a1f09c7d2"
+ },
+ {
+  "id": "finep-move-agricola",
+  "orgao": "FINEP",
+  "programa": "Crédito por agentes",
+  "nome": "Aquisição Inovadora Move Agrícola",
+  "para_que": "Compra de máquinas agrícolas inovadoras nacionais",
+  "quem_pode": "Produtores rurais e cooperativas de produção agropecuária",
+  "valor": "Até R$ 30 milhões",
+  "como_pedir": "Por banco ou agência de fomento credenciado",
+  "temas": [
+   8
+  ],
+  "foco_industria": false,
+  "vantagem_nordeste": null,
+  "alerta": null,
+  "link_publico": "https://www.finep.gov.br/credito-operado-por-agentes",
+  "provas": [
+   "Aquisição Inovadora Move Agrícola",
+   "Produtores rurais (pessoas físicas ou jurídicas) e suas cooperativas",
+   "Até R$ 30 milhões",
+   "agentes financeiros"
+  ],
+  "conferir": null,
+  "verificado_em": "2026-12-23",
+  "mudou_em": null,
+  "hash_pagina": "f3c11e9a1f09c7d2"
+ },
+ {
+  "id": "bndes-mi-investimento",
+  "orgao": "BNDES",
+  "programa": "BNDES Mais Inovação",
+  "nome": "Investimento em Inovação",
+  "para_que": "PD&I, plantas com processos inéditos no país, digitalização e parques tecnológicos",
+  "quem_pode": "Empresas privadas no país e entes públicos, menos a União",
+  "valor": "Direto: a partir de R$ 10 milhões no Norte e Nordeste e de R$ 20 milhões nas demais regiões. Por banco: a partir de R$ 20 milhões",
+  "como_pedir": "Direto no BNDES, com cadastro prévio no Portal do Cliente, ou por banco",
+  "temas": [
+   1,
+   4
+  ],
+  "foco_industria": true,
+  "vantagem_nordeste": "Valor mínimo menor no Nordeste: R$ 10 milhões",
+  "alerta": "A página do programa avisa: pedidos de crédito direto com a taxa TR precisam ser aprovados até 31/12/2026, e pode faltar recurso para todos",
+  "link_publico": "https://www.bndes.gov.br/wps/portal/site/home?1dmy&urile=wcm%3apath%3a%2Fbndes_institucional%2Fhome%2Ffinanciamentos%2Flinhas-programas-fundos%2Fprograma-bndes-mais-inovacao-investimento",
+  "provas": [
+   "Financiamento direto com o BNDES, a partir de R$ 10 milhões, nas regiões Norte e Nordeste e a partir de R$ 20 milhões para demais regiões do país. No financiamento indireto não automático, o valor mínimo é de R$ 20 milhões",
+   "plantas industriais com processos não existentes no Brasil",
+   "parques tecnológicos, incubadoras e aceleradoras",
+   "Pessoas jurídicas de direito privado, sediadas no país e pessoas jurídicas de direito público, à exceção da União",
+   "Antes do envio da solicitação de apoio direto, é necessário que o cliente possua habilitação junto ao BNDES"
+  ],
+  "conferir": null,
+  "verificado_em": "2026-12-23",
+  "mudou_em": null,
+  "hash_pagina": "9e16653b5aac0136"
+ },
+ {
+  "id": "bndes-mi-difusao",
+  "orgao": "BNDES",
+  "programa": "BNDES Mais Inovação",
+  "nome": "Difusão Tecnológica (Indústria 4.0)",
+  "para_que": "Serviços tecnológicos, equipamentos inovadores e bens de informática",
+  "quem_pode": "Empresas no país, entes públicos (menos a União) e produtores rurais",
+  "valor": "Até R$ 50 milhões por cliente a cada 12 meses (serviços tecnológicos: até R$ 5 milhões por operação)",
+  "como_pedir": "Pelo seu banco, se ele operar a linha",
+  "temas": [
+   4,
+   5
+  ],
+  "foco_industria": true,
+  "vantagem_nordeste": null,
+  "alerta": null,
+  "link_publico": "https://www.bndes.gov.br/wps/portal/site/home?1dmy&urile=wcm%3apath%3a%2Fbndes_institucional%2Fhome%2Ffinanciamentos%2Flinhas-programas-fundos%2Fprograma-bndes-mais-inovacao-difusao-tecnologica",
+  "provas": [
+   "Por cliente: R$ 50 milhões, a cada 12 meses",
+   "aquisição de serviços tecnológicos",
+   "Dirija-se à instituição financeira credenciada de sua preferência",
+   "Pessoas jurídicas de direito privado, sediadas no país, e pessoas jurídicas de direito público, à exceção da União",
+   "Por operação: R$ 5 milhões, no caso de apoio a serviços tecnológicos"
+  ],
+  "conferir": null,
+  "verificado_em": "2026-12-23",
+  "mudou_em": null,
+  "hash_pagina": "5dda935e3b4cbced"
+ },
+ {
+  "id": "bndes-mi-automatico",
+  "orgao": "BNDES",
+  "programa": "BNDES Mais Inovação",
+  "nome": "Investimento Automático (Brasil Mais Produtivo)",
+  "para_que": "Elaborar e implantar plano de digitalização do Programa Brasil Mais Produtivo, com consultoria do SENAI",
+  "quem_pode": "Empresas privadas sediadas no país, com exceções",
+  "valor": "Até R$ 15 milhões por cliente a cada 12 meses",
+  "como_pedir": "Pelo seu banco, se ele operar a linha",
+  "temas": [
+   4
+  ],
+  "foco_industria": true,
+  "vantagem_nordeste": null,
+  "alerta": null,
+  "link_publico": "https://www.bndes.gov.br/wps/portal/site/home?1dmy&urile=wcm%3apath%3a%2Fbndes_institucional%2Fhome%2Ffinanciamentos%2Flinhas-programas-fundos%2Fbndes-mais-inovacao-investimento-automatico",
+  "provas": [
+   "R$ 15 milhões por cliente, a cada período de 12 meses",
+   "plano de digitalização realizado no âmbito do Programa Brasil Mais Produtivo",
+   "que atualmente é o SENAI",
+   "Pessoas jurídicas de direito privado, sediadas no país, à exceção das vedações aplicáveis"
+  ],
+  "conferir": null,
+  "verificado_em": "2026-12-23",
+  "mudou_em": null,
+  "hash_pagina": "bfc9654d6ec27bcd"
+ },
+ {
+  "id": "bndes-mi-centros",
+  "orgao": "BNDES",
+  "programa": "BNDES Mais Inovação",
+  "nome": "Apoio a Centros de PD&I",
+  "para_que": "Implantar, ampliar ou modernizar centros de pesquisa e desenvolvimento",
+  "quem_pode": "Empresas privadas ligadas às missões da política industrial ou instaladas em parques tecnológicos listados",
+  "valor": "Até R$ 50 milhões por cliente a cada 12 meses",
+  "como_pedir": "Pelo seu banco, se ele operar a linha",
+  "temas": [],
+  "foco_industria": true,
+  "vantagem_nordeste": null,
+  "alerta": null,
+  "link_publico": "https://www.bndes.gov.br/wps/portal/site/home?1dmy&urile=wcm%3apath%3a%2Fbndes_institucional%2Fhome%2Ffinanciamentos%2Flinhas-programas-fundos%2Fprograma-bndes-mais-inovacao-centros-pdi",
+  "provas": [
+   "R$ 50 milhões por cliente, a cada período de 12 meses",
+   "instalados em parques tecnológicos listados na plataforma Inovadata-BR",
+   "Procure a instituição financeira credenciada de sua preferência"
+  ],
+  "conferir": null,
+  "verificado_em": "2026-12-23",
+  "mudou_em": null,
+  "hash_pagina": "128e0b3e2583f6d4"
+ },
+ {
+  "id": "bndes-mi-bens",
+  "orgao": "BNDES",
+  "programa": "BNDES Mais Inovação",
+  "nome": "Aquisição de Bens Inovadores (Indústria 4.0)",
+  "para_que": "Máquinas e equipamentos inovadores e bens de informática e automação",
+  "quem_pode": "Empresas privadas no país e entes públicos, menos a União",
+  "valor": "A partir de R$ 10 milhões no Norte e Nordeste e de R$ 20 milhões nas demais regiões",
+  "como_pedir": "Direto no BNDES, com cadastro prévio no Portal do Cliente",
+  "temas": [
+   4,
+   5
+  ],
+  "foco_industria": true,
+  "vantagem_nordeste": "Valor mínimo menor no Nordeste: R$ 10 milhões",
+  "alerta": "A página do programa avisa: pedidos de crédito direto com a taxa TR precisam ser aprovados até 31/12/2026, e pode faltar recurso para todos",
+  "link_publico": "https://www.bndes.gov.br/wps/portal/site/home?1dmy&urile=wcm%3apath%3a%2Fbndes_institucional%2Fhome%2Ffinanciamentos%2Flinhas-programas-fundos%2Fprograma-bndes-mais-inovacao-aquisicao-de-bens",
+  "provas": [
+   "R$ 10 milhões para projetos nas regiões Norte e Nordeste; e R$ 20 milhões para projetos nas demais regiões do país",
+   "máquinas e equipamentos com características inovadoras",
+   "Antes do envio da solicitação de apoio direto, é necessário que o cliente possua habilitação junto ao BNDES"
+  ],
+  "conferir": null,
+  "verificado_em": "2026-12-23",
+  "mudou_em": null,
+  "hash_pagina": "cac4b9664de438a5"
+ },
+ {
+  "id": "bndes-fc-industria-verde",
+  "orgao": "BNDES",
+  "programa": "Fundo Clima",
+  "nome": "Indústria Verde",
+  "para_que": "Eficiência energética, descarbonização, economia circular e projetos de minerais críticos",
+  "quem_pode": "Empresas privadas com sede no país e entes públicos, menos a União",
+  "valor": "De R$ 20 milhões a R$ 1 bilhão por grupo econômico a cada 12 meses, conforme a atividade (minerais críticos: até R$ 1 bilhão)",
+  "como_pedir": "Direto no BNDES, com cadastro prévio no Portal do Cliente",
+  "temas": [
+   1,
+   2,
+   3,
+   5,
+   6
+  ],
+  "foco_industria": true,
+  "vantagem_nordeste": null,
+  "alerta": null,
+  "link_publico": "https://www.bndes.gov.br/wps/portal/site/home?1dmy&urile=wcm%3apath%3a%2Fbndes_institucional%2Fhome%2Ffinanciamentos%2Flinhas-programas-fundos%2Ffundo-clima%2Ffundo-clima-industria-verde",
+  "provas": [
+   "O valor mínimo de financiamento é de R$ 20 milhões",
+   "R$ 1 bilhão por grupo econômico a cada 12 meses, contados a partir da aprovação, para as atividades: Apoio a projetos de minerais críticos e estratégicos",
+   "níveis de eficiência energética",
+   "economia circular",
+   "Pessoas Jurídicas de Direito Privado com sede e administração no País",
+   "Antes do envio da solicitação de apoio direto, é necessário que o cliente possua habilitação junto ao BNDES"
+  ],
+  "conferir": null,
+  "verificado_em": "2026-12-23",
+  "mudou_em": null,
+  "hash_pagina": "1f40a7deae08ba2a"
+ },
+ {
+  "id": "bndes-fc-transicao-energetica",
+  "orgao": "BNDES",
+  "programa": "Fundo Clima",
+  "nome": "Transição Energética",
+  "para_que": "Energia solar, eólica e de biomassa, armazenamento e hidrogênio de baixa emissão",
+  "quem_pode": "Empresas privadas com sede no país e entes públicos, menos a União",
+  "valor": "De R$ 20 milhões a R$ 1 bilhão por grupo econômico a cada 12 meses, conforme a finalidade",
+  "como_pedir": "Direto no BNDES, com cadastro prévio no Portal do Cliente",
+  "temas": [
+   1,
+   5
+  ],
+  "foco_industria": true,
+  "vantagem_nordeste": null,
+  "alerta": null,
+  "link_publico": "https://www.bndes.gov.br/wps/portal/site/home?1dmy&urile=wcm%3apath%3a%2Fbndes_institucional%2Fhome%2Ffinanciamentos%2Flinhas-programas-fundos%2Ffundo-clima%2Ffundo-clima-transicao-energetica",
+  "provas": [
+   "O valor mínimo de financiamento é de R$ 20 milhões",
+   "R$ 1 bilhão por grupo econômico a cada 12 meses",
+   "hidrogênio de baixa emissão de carbono",
+   "Armazenamento de energia",
+   "Geração de energia solar",
+   "Pessoas Jurídicas de Direito Privado com sede e administração no País",
+   "Antes do envio da solicitação de apoio direto, é necessário que o cliente possua habilitação junto ao BNDES"
+  ],
+  "conferir": null,
+  "verificado_em": "2026-12-23",
+  "mudou_em": null,
+  "hash_pagina": "da90cefec0f0d067"
+ },
+ {
+  "id": "bndes-fc-logistica",
+  "orgao": "BNDES",
+  "programa": "Fundo Clima",
+  "nome": "Logística e Mobilidade Verdes",
+  "para_que": "Transporte de carga e de passageiros com menor emissão, incluindo ferrovias",
+  "quem_pode": "Empresas privadas com sede no país e entes públicos, menos a União",
+  "valor": "De R$ 20 milhões a R$ 1 bilhão por grupo econômico a cada 12 meses, conforme o item",
+  "como_pedir": "Direto no BNDES, com cadastro prévio no Portal do Cliente",
+  "temas": [
+   1
+  ],
+  "foco_industria": true,
+  "vantagem_nordeste": null,
+  "alerta": null,
+  "link_publico": "https://www.bndes.gov.br/wps/portal/site/home?1dmy&urile=wcm%3apath%3a%2Fbndes_institucional%2Fhome%2Ffinanciamentos%2Flinhas-programas-fundos%2Ffundo-clima%2Ffundo-clima-logistica-transporte-coletivo-mobilidade-verde",
+  "provas": [
+   "O valor mínimo de financiamento é de R$ 20 milhões",
+   "R$ 1.000.000.000,00 (um bilhão de reais) por grupo econômico a cada 12 meses",
+   "transporte de carga ferroviário",
+   "Pessoas Jurídicas de Direito Privado com sede e administração no País",
+   "Antes do envio da solicitação de apoio direto, é necessário que o cliente possua habilitação junto ao BNDES"
+  ],
+  "conferir": null,
+  "verificado_em": "2026-12-23",
+  "mudou_em": null,
+  "hash_pagina": "d011a3b69a9db435"
+ },
+ {
+  "id": "bndes-fc-servicos",
+  "orgao": "BNDES",
+  "programa": "Fundo Clima",
+  "nome": "Serviços e Inovação Verdes",
+  "para_que": "Projetos inovadores e startups ligados à mudança do clima, gestão de emissões",
+  "quem_pode": "Empresas privadas com sede no país e entes públicos, menos a União",
+  "valor": "De R$ 20 milhões a R$ 500 milhões por grupo econômico a cada 12 meses",
+  "como_pedir": "Direto no BNDES, com cadastro prévio no Portal do Cliente",
+  "temas": [
+   1,
+   7
+  ],
+  "foco_industria": true,
+  "vantagem_nordeste": null,
+  "alerta": null,
+  "link_publico": "https://www.bndes.gov.br/wps/portal/site/home?1dmy&urile=wcm%3apath%3a%2Fbndes_institucional%2Fhome%2Ffinanciamentos%2Flinhas-programas-fundos%2Ffundo-clima%2Fservicos-inovacao-verdes",
+  "provas": [
+   "O valor mínimo de financiamento é de R$ 20 milhões",
+   "R$ 500 milhões por grupo econômico a cada 12 meses",
+   "Startups de inovação climática",
+   "Projetos inovadores em mudança do clima",
+   "Pessoas Jurídicas de Direito Privado com sede e administração no País",
+   "Antes do envio da solicitação de apoio direto, é necessário que o cliente possua habilitação junto ao BNDES"
+  ],
+  "conferir": null,
+  "verificado_em": "2026-12-23",
+  "mudou_em": null,
+  "hash_pagina": "0642df1ebccc67e4"
+ },
+ {
+  "id": "bndes-fc-maquinas-verdes",
+  "orgao": "BNDES",
+  "programa": "Fundo Clima",
+  "nome": "Máquinas Verdes",
+  "para_que": "Máquinas e equipamentos que reduzem emissões",
+  "quem_pode": "Empresas privadas com sede no país. Estados e municípios, só para alguns itens",
+  "valor": "De R$ 20 milhões a R$ 500 milhões por grupo econômico a cada 12 meses",
+  "como_pedir": "Direto no BNDES, com cadastro prévio no Portal do Cliente",
+  "temas": [
+   1,
+   5
+  ],
+  "foco_industria": true,
+  "vantagem_nordeste": null,
+  "alerta": null,
+  "link_publico": "https://www.bndes.gov.br/wps/portal/site/home?1dmy&urile=wcm%3apath%3a%2Fbndes_institucional%2Fhome%2Ffinanciamentos%2Flinhas-programas-fundos%2Ffundo-clima%2Ffundo-clima-maquinas-verdes",
+  "provas": [
+   "O valor mínimo de financiamento é de R$ 20 milhões",
+   "R$ 500 milhões por grupo econômico a cada 12 meses",
+   "aquisição de máquinas e equipamentos relacionados à redução de emissões",
+   "Pessoas Jurídicas de Direito Privado com sede e administração no País",
+   "Antes do envio da solicitação de apoio direto, é necessário que o cliente possua habilitação junto ao BNDES"
+  ],
+  "conferir": null,
+  "verificado_em": "2026-12-23",
+  "mudou_em": null,
+  "hash_pagina": "4b016d9c9f1890e0"
+ },
+ {
+  "id": "bndes-fc-auto-maquinas",
+  "orgao": "BNDES",
+  "programa": "Fundo Clima",
+  "nome": "Automático: Máquinas e Equipamentos",
+  "para_que": "Máquinas e equipamentos novos e nacionais que reduzem emissões",
+  "quem_pode": "Empresas, entes públicos (menos a União), empresários individuais e produtores rurais",
+  "valor": "Até R$ 50 milhões por cliente a cada 12 meses",
+  "como_pedir": "Pelo seu banco, se ele operar a linha",
+  "temas": [
+   1,
+   5
+  ],
+  "foco_industria": true,
+  "vantagem_nordeste": "Teto maior no Nordeste: até R$ 150 milhões, se o que passar de R$ 50 milhões for para o Norte ou Nordeste",
+  "alerta": null,
+  "link_publico": "https://www.bndes.gov.br/wps/portal/site/home?1dmy&urile=wcm%3apath%3a%2Fbndes_institucional%2Fhome%2Ffinanciamentos%2Flinhas-programas-fundos%2Ffundo-clima%2Ffundo-clima-automatico-maquinas-equipamentos",
+  "provas": [
+   "R$ 50 milhões, por cliente final, a cada 12 meses",
+   "até R$ 150 milhões, por cliente final",
+   "desde que novos e nacionais",
+   "Dirija-se à instituição financeira credenciada",
+   "Pessoas Jurídicas de Direito Privado com sede e administração no País",
+   "desde que o valor que ultrapasse o limite regular de R$ 50 milhões por cliente final seja destinado a apoio nas regiões Norte ou Nordeste"
+  ],
+  "conferir": null,
+  "verificado_em": "2026-12-23",
+  "mudou_em": null,
+  "hash_pagina": "5d4bf50a939c98a7"
+ },
+ {
+  "id": "bndes-fc-auto-projetos",
+  "orgao": "BNDES",
+  "programa": "Fundo Clima",
+  "nome": "Automático: Projetos de Investimento",
+  "para_que": "Projetos de investimento que reduzem emissões ou adaptam às mudanças do clima",
+  "quem_pode": "Empresas, entes públicos (menos a União), empresários individuais e produtores rurais",
+  "valor": "Até R$ 50 milhões por cliente a cada 12 meses (florestas e recursos hídricos: até R$ 30 milhões)",
+  "como_pedir": "Pelo seu banco, se ele operar a linha",
+  "temas": [
+   1,
+   6
+  ],
+  "foco_industria": true,
+  "vantagem_nordeste": "Teto maior no Nordeste: até R$ 150 milhões, se o que passar de R$ 50 milhões for para o Norte ou Nordeste",
+  "alerta": null,
+  "link_publico": "https://www.bndes.gov.br/wps/portal/site/home?1dmy&urile=wcm%3apath%3a%2Fbndes_institucional%2Fhome%2Ffinanciamentos%2Flinhas-programas-fundos%2Ffundo-clima%2Ffundo-clima-automatico-projetos-de-investimento",
+  "provas": [
+   "até R$ 150 milhões, por cliente final",
+   "Dirija-se à instituição financeira credenciada",
+   "projetos de investimento relacionados à redução de emissões",
+   "Pessoas Jurídicas de Direito Privado com sede e administração no País",
+   "desde que o valor que ultrapasse o limite regular de R$ 50 milhões por cliente final seja destinado a apoio nas regiões Norte ou Nordeste",
+   "Demais empreendimentos : R$ 50 milhões por cliente a cada 12 meses",
+   "Florestas Nativas e Recursos Hídricos : R$ 30 milhões por cliente a cada 12 meses"
+  ],
+  "conferir": null,
+  "verificado_em": "2026-12-23",
+  "mudou_em": null,
+  "hash_pagina": "b2dd91e0720056e8"
+ },
+ {
+  "id": "bndes-fc-urbano",
+  "orgao": "BNDES",
+  "programa": "Fundo Clima",
+  "nome": "Desenvolvimento Urbano Resiliente",
+  "para_que": "Edifícios e cidades adaptados às mudanças do clima",
+  "quem_pode": "Empresas privadas com sede no país e entes públicos, menos a União",
+  "valor": "De R$ 20 milhões a R$ 500 milhões por grupo econômico a cada 12 meses",
+  "como_pedir": "Direto no BNDES, com cadastro prévio no Portal do Cliente",
+  "temas": [
+   7
+  ],
+  "foco_industria": false,
+  "vantagem_nordeste": null,
+  "alerta": null,
+  "link_publico": "https://www.bndes.gov.br/wps/portal/site/home?1dmy&urile=wcm%3apath%3a%2Fbndes_institucional%2Fhome%2Ffinanciamentos%2Flinhas-programas-fundos%2Ffundo-clima%2Ffundo-clima-desenvolvimento-urbano-resiliente-sustentavel",
+  "provas": [
+   "O valor mínimo de financiamento é de R$ 20 milhões",
+   "R$ 500 milhões por grupo econômico a cada 12 meses",
+   "retrofit e reúso adaptativo de edifícios",
+   "Pessoas Jurídicas de Direito Privado com sede e administração no País",
+   "Antes do envio da solicitação de apoio direto, é necessário que o cliente possua habilitação junto ao BNDES"
+  ],
+  "conferir": null,
+  "verificado_em": "2026-12-23",
+  "mudou_em": null,
+  "hash_pagina": "35b7cb4f8ace3fca"
+ },
+ {
+  "id": "bndes-fc-florestas",
+  "orgao": "BNDES",
+  "programa": "Fundo Clima",
+  "nome": "Florestas Nativas e Recursos Hídricos",
+  "para_que": "Manejo e recuperação de florestas e proteção de mananciais",
+  "quem_pode": "Empresas privadas com sede no país e entes públicos, menos a União",
+  "valor": "De R$ 10 milhões a R$ 500 milhões por grupo econômico a cada 12 meses (entes públicos: até R$ 50 milhões)",
+  "como_pedir": "Direto no BNDES, com cadastro prévio no Portal do Cliente",
+  "temas": [
+   7
+  ],
+  "foco_industria": false,
+  "vantagem_nordeste": null,
+  "alerta": null,
+  "link_publico": "https://www.bndes.gov.br/wps/portal/site/home?1dmy&urile=wcm%3apath%3a%2Fbndes_institucional%2Fhome%2Ffinanciamentos%2Flinhas-programas-fundos%2Ffundo-clima%2Ffundo-clima-florestas-nativas-recursos-hidricos",
+  "provas": [
+   "O valor mínimo de financiamento é de R$ 10 milhões",
+   "R$ 500 milhões por grupo econômico a cada 12 meses",
+   "R$ 50 milhões para clientes Pessoas Jurídicas de Direito Público",
+   "Manejo florestal sustentável",
+   "proteção de mananciais",
+   "Pessoas Jurídicas de Direito Privado com sede e administração no País",
+   "Antes do envio da solicitação de apoio direto, é necessário que o cliente possua habilitação junto ao BNDES"
+  ],
+  "conferir": null,
+  "verificado_em": "2026-12-23",
+  "mudou_em": null,
+  "hash_pagina": "eb62ef57558c09ec"
+ }
+]

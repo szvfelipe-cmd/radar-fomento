@@ -1,10 +1,11 @@
+import json
 import tempfile
 import types
 import unittest
 from datetime import datetime
 from pathlib import Path
 
-from radar import armazenamento
+from radar import armazenamento, credito
 from radar.capturar import conferir_quantidade, executar
 from radar.conectores import embrapii, fapesb, finep
 from radar.deduplicar import juntar, marcar_parecidos
@@ -185,6 +186,48 @@ class Fapesb(unittest.TestCase):
     def test_data_de_inicio_com_ano_errado(self):
         self.assertEqual(fapesb._publicacao({"criado": "2025-05-20", "inicio": "2026-05-19"}),
                          "2025-05-20")
+
+
+class Credito(unittest.TestCase):
+    LINHA = {"id": "x", "titulo_pagina": "Fundo Clima", "provas": ["R$ 20 milhões"],
+             "alerta": "Até o fim do ano", "alerta_ate": "2026-12-31"}
+
+    def avaliar(self, titulo="Fundo Clima", texto="Mínimo de R$ 20 milhões.",
+                anterior=None, hoje="2026-12-23"):
+        return credito.avaliar(self.LINHA, titulo, texto, anterior or {}, hoje)
+
+    def test_prova_presente_e_ausente(self):
+        self.assertIsNone(self.avaliar()["conferir"])
+        self.assertIn("R$ 20", self.avaliar(texto="Mínimo de R$ 30 milhões.")["conferir"])
+
+    def test_pagina_inicial_no_lugar_da_linha(self):
+        r = self.avaliar(titulo="BNDES - O banco nacional do desenvolvimento")
+        self.assertIn("não foi encontrada", r["conferir"])
+
+    def test_alerta_vencido_e_pagina_mudada(self):
+        antes = self.avaliar()
+        depois = self.avaliar(texto="Novo. R$ 20 milhões.", anterior=antes, hoje="2027-01-04")
+        self.assertIsNone(depois["alerta"])
+        self.assertTrue(depois["conferir"])
+        self.assertEqual((antes["mudou_em"], depois["mudou_em"]), (None, "2027-01-04"))
+
+    def test_site_fora_do_ar_mantem_o_dado_anterior(self):
+        def fora(sessao, url):
+            raise OSError("fora do ar")
+        with tempfile.TemporaryDirectory() as pasta:
+            pasta = Path(pasta)
+            guardado = {c: None for c in credito.COLUNAS}
+            guardado.update(id="bndes-mi-bens", verificado_em="2026-12-01")
+            armazenamento.gravar("credito.json", [guardado], pasta)
+            falhas, _ = credito.executar(pasta, fora, pausa=0)
+            self.assertIn("bndes-mi-bens", falhas)
+            self.assertEqual(armazenamento.ler("credito.json", [], pasta), [guardado])
+
+    def test_lista_bem_formada(self):
+        linhas = json.loads(credito.LISTA.read_text(encoding="utf-8"))
+        self.assertEqual(len({l["id"] for l in linhas}), len(linhas))
+        for l in linhas:
+            self.assertGreaterEqual(len(l["provas"]), 2, l["id"])
 
 
 class Falhas(unittest.TestCase):

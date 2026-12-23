@@ -26,6 +26,9 @@ jobs:
       - name: Capturar
         id: captura
         run: python -m radar.capturar
+      - name: Conferir as linhas de crédito
+        if: ${{ !cancelled() && (steps.captura.outcome == 'success' || steps.captura.outcome == 'failure') }}
+        run: python -m radar.credito
       - name: Salvar os dados
         # Se uma fonte falhar, salva as outras. O aviso de falha continua valendo.
         if: ${{ !cancelled() && (steps.captura.outcome == 'success' || steps.captura.outcome == 'failure') }}
