@@ -6,7 +6,7 @@
 Ordem aprovada pelo usuário em 23/12/2026:
 - [x] Plano revisado aprovado
 - [x] 1. FINEP: captura sem IA
-- [ ] 2. Testar o agendamento semanal no GitHub Actions (ver se os sites bloqueiam os servidores do GitHub)
+- [x] 2. Agendamento no GitHub Actions: testado em 23/12/2026, a FINEP aceita os servidores do GitHub. Falta o usuário confirmar o aviso de falha por e-mail
 - [ ] 3. EMBRAPII
 - [ ] 4. Classificação com IA (o usuário configura a chave do Gemini no computador dele; não pedir antes disso)
 - [ ] 5. Curadoria em arquivo separado e primeiro rascunho da edição do LinkedIn
