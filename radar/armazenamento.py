@@ -7,7 +7,7 @@ from pathlib import Path
 from .modelo import CAMPOS
 
 PASTA = Path(__file__).resolve().parent.parent / "dados"
-FORA_DO_CSV = {"historico_prazo", "hash_texto", "avisos"}
+FORA_DO_CSV = {"historico_prazo", "hash_texto", "avisos", "etapas_anteriores", "confianca_prova"}
 
 
 def ler(nome, padrao, pasta=PASTA):

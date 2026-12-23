@@ -9,7 +9,7 @@ from pathlib import Path
 import requests
 from bs4 import BeautifulSoup
 
-from radar import armazenamento, credito
+from radar import armazenamento, confianca, credito
 from radar.capturar import conferir_quantidade, executar
 from radar.conectores import cnpq, embrapii, fapesb, finep, senai
 from radar.deduplicar import juntar, marcar_parecidos
@@ -190,6 +190,70 @@ class Fapesb(unittest.TestCase):
     def test_data_de_inicio_com_ano_errado(self):
         self.assertEqual(fapesb._publicacao({"criado": "2025-05-20", "inicio": "2026-05-19"}),
                          "2025-05-20")
+
+
+class Confianca(unittest.TestCase):
+    HOJE = AGORA.date()
+
+    def julgar(self, *textos, resultados=(), **campos):
+        lugares = [(f"doc {i}", texto) for i, texto in enumerate(textos)]
+        return confianca.avaliar(reg(**campos), lugares, self.HOJE, resultados)
+
+    def test_confirma_no_segundo_lugar(self):
+        selo = self.julgar("Término do prazo para envio da proposta (até às 18h) 10/01/2027 Resultado 02/04/2027")
+        self.assertEqual((selo["confianca"], selo["hora_limite"]), ("confirmado", "18:00"))
+        selo = self.julgar("As propostas poderão ser encaminhadas até a data limite de 10/01/2027, 17h00")
+        self.assertEqual((selo["confianca"], selo["hora_limite"]), ("confirmado", "17:00"))
+
+    def test_mesma_data_por_outro_motivo_nao_confirma(self):
+        for texto in ("Envio das propostas até 05/01/2027 Divulgação do resultado 10/01/2027",
+                      "Prazo para envio de recurso da proposta 10/01/2027", "Lei de 10/01/2027"):
+            self.assertEqual(self.julgar(texto)["confianca"], "uma fonte só", texto)
+
+    def test_data_posterior_pede_conferencia(self):
+        self.assertEqual(self.julgar("Data limite para submissão das propostas 20/01/2027")["confianca"], "conferir")
+
+    def test_intervalo_e_data_riscada(self):
+        self.assertEqual(self.julgar("Submissão das propostas De 18 de novembro 2026 a 10 de janeiro 2027")["confianca"],
+                         "confirmado")
+        self.assertEqual(self.julgar("Data limite para submissão das propostas 01/12/2026 10/01/2027")["confianca"],
+                         "confirmado")
+
+    def test_cadastro_obrigatorio_vencido(self):
+        selo = self.julgar("Término do prazo para envio do Cadastro na Plataforma 17/11/2026 "
+                           "Término do prazo para envio da proposta 10/01/2027")
+        self.assertEqual(selo["etapas_anteriores"][0]["data"], "2026-11-17")
+        self.assertIn("já venceu", selo["alerta"])
+
+    def test_sem_prazo(self):
+        selo = self.julgar("nada", prazo=None, modalidade=None, resultados=["26/06/2026 Resultado final"])
+        self.assertIn("Resultado final", selo["encerrado_prova"])
+        selo = self.julgar("Envio das propostas até 20/12/2026", prazo=None, modalidade=None)
+        self.assertEqual((selo["encerrado_prova"], selo["confianca"]), (None, "conferir"))
+
+    def test_origem_nao_prova_a_si_mesma(self):
+        r = reg(prazo_origem="Inscrições: 01/12/2026 a 10/01/2027")
+        selo = confianca.verificar(r, "Inscrições: 01/12/2026 a 10/01/2027", None, self.HOJE,
+                                   documentos=lambda r, s: ([], []))
+        self.assertEqual(selo["confianca"], "uma fonte só")
+
+    def test_prazo_novo_derruba_o_selo_e_site_fora_mantem(self):
+        g, t = [], {}
+        juntar(g, t, [reg()], AGORA)
+        g[0]["confianca"] = "confirmado"
+        juntar(g, t, [reg(prazo="2027-02-10")], AGORA)
+        self.assertIsNone(g[0]["confianca"])
+
+        def fora(*_):
+            raise ConnectionError("fora do ar")
+        with tempfile.TemporaryDirectory() as pasta:
+            pasta = Path(pasta)
+            futuro = {**g[0], "prazo": "2999-01-01", "confianca": "confirmado", "confianca_em": "2026-12-20"}
+            armazenamento.gravar("editais.json", [futuro], pasta)
+            with self.assertRaises(SystemExit):
+                confianca.executar(pasta, fora, {})
+            salvo = armazenamento.ler("editais.json", [], pasta)[0]
+        self.assertEqual((salvo["confianca"], salvo["confianca_em"]), ("confirmado", "2026-12-20"))
 
 
 class Cnpq(unittest.TestCase):

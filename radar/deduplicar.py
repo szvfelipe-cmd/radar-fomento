@@ -83,8 +83,14 @@ def _atualizar(velho, novo, hoje):
         velho["historico_prazo"].append(
             {"de": velho["prazo"], "para": novo["prazo"], "visto_em": hoje}
         )
+        # O selo valia para o prazo antigo.
+        for campo in ("confianca", "confianca_motivo", "confianca_prova", "confianca_em",
+                      "hora_limite", "etapas_anteriores", "alerta", "encerrado_prova"):
+            velho[campo] = None
     for campo in mudou:
         velho[campo] = novo[campo]
+    if "hash_texto" in mudou:
+        velho["encerrado_prova"] = None  # o texto mudou: provar de novo
     # Preenche o que estava vazio, sem mexer no que a IA ou você já escreveram.
     for campo, valor in novo.items():
         if velho.get(campo) is None and valor is not None and campo not in FORA:

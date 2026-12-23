@@ -31,6 +31,16 @@ CAMPOS = {
     "situacao_fonte": None,  # aberta/encerrada, como o órgão informa
     "status": None,  # aberto, encerrado ou a confirmar
     "avisos": None,  # dúvidas que o conector encontrou
+    # Preenchidos por radar/confianca.py, que procura o prazo num segundo lugar oficial.
+    "confianca": None,  # confirmado, uma fonte só ou conferir
+    "confianca_motivo": None,
+    "confianca_prova": None,  # trecho do segundo lugar
+    "confianca_em": None,  # última vez que o selo foi refeito
+    "hora_limite": None,  # HH:MM, achada nos documentos
+    "etapas_anteriores": None,  # ex.: cadastro obrigatório antes da proposta
+    "alerta": None,  # aviso sobre etapa anterior
+    "encerrado_prova": None,  # prova de que uma chamada sem prazo já fechou
+    "conferido": None,  # conclusão de uma pessoa (radar/conferidos.json)
     "sumiu_em": None,  # data em que o edital deixou de aparecer na fonte
     "conferir": None,  # motivo para uma pessoa conferir o registro
     "possivel_duplicata": None,  # chave de outro registro muito parecido
@@ -70,9 +80,9 @@ def atualizar_status(r, momento):
     motivos = list(r["avisos"])
     if r["sumiu_em"]:
         motivos.append(f"Não aparece mais no site desde {r['sumiu_em']}.")
-    encerrada = r["situacao_fonte"] == "encerrada"
+    encerrada = r["situacao_fonte"] == "encerrada" or bool(r["encerrado_prova"])
     if r["prazo"]:
-        limite = datetime.fromisoformat(f"{r['prazo']}T{r['prazo_hora'] or '23:59'}")
+        limite = datetime.fromisoformat(f"{r['prazo']}T{r['prazo_hora'] or r['hora_limite'] or '23:59'}")
         aberto = momento <= limite.replace(tzinfo=BRASILIA)
         if aberto and encerrada:
             motivos.append("O site diz encerrada, mas o prazo ainda não venceu.")

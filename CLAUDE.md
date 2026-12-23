@@ -23,9 +23,8 @@ Ordem aprovada pelo usuário em 23/12/2026:
 - [x] 7b. Crédito: 22 linhas da FINEP e do BNDES, em categoria separada
 - [x] 7c. SENAI: captura sem IA
 - [x] 7d. CNPq: captura sem IA
+- [x] 7d-2. Selo de confiança do prazo (pedido do usuário: não ter de checar tudo à mão, gastando poucos tokens)
 - [ ] 7e. Banco do Nordeste e, em seguida, o painel (ordem pedida pelo usuário). Desenbahia fica para depois (exige liberar o site)
-
-**Confiança (proposta de 23/12/2026, aguardando o ok do usuário).** O usuário não quer ter de checar tudo à mão, e quer gastar poucos tokens. Ideia: um módulo só com código que busca o prazo num segundo lugar oficial (PDF, errata ou texto da página) e dá um selo a cada edital aberto: "confirmado", "uma fonte só" ou "conferir". Medição nos 24 abertos: 20 se confirmam em dois lugares. Ficam com um só: Finep Cooperativas, Finep SUS, FAPESB Marie Curie e Embrapii Interna 02. A Finep SUS exige cadastro até 15/01/2027, antes do prazo final de 04/03/2027: capturar também etapas anteriores e a hora-limite.
 
 Atualize esta lista ao concluir cada etapa.
 
@@ -42,6 +41,16 @@ Atualize esta lista ao concluir cada etapa.
 10. Captura 2 vezes por semana (segunda e quinta, 6h17), no lugar de 1. A captura não usa IA nem gasta tokens. Arquivo: `.github/workflows/captura.yml`.
 11. Crédito é uma categoria separada dos editais, com aba própria no painel. Não guarda taxa de juros. Na edição do LinkedIn, só entra quando houver novidade ou em edição especial. Chamadas do BNDES para gestores de fundos ficam de fora.
 
+## Selo de confiança (`radar/confianca.py`)
+- Roda depois da captura, sem IA. Procura o prazo de cada edital aberto num segundo documento oficial e grava `confianca`: "confirmado", "uma fonte só" ou "conferir", com a frase que prova em `confianca_prova`.
+- A data só conta se vier logo depois de algo como "envio da proposta". A mesma data pode estar no PDF por outro motivo (aconteceu no regulamento do SENAI). O lugar de onde o conector tirou o prazo não serve de segunda prova.
+- Também grava `hora_limite`, `etapas_anteriores` e `alerta`. Caso real: na Proninc 2026 (prazo 14/01/2027), o cadastro obrigatório venceu em 17/11/2026.
+- Chamada sem prazo: "Resultado final/preliminar" publicado, ou envio vencido há mais de 180 dias no edital, prova que fechou (`encerrado_prova`).
+- `radar/conferidos.json`: conclusões feitas à mão sobre chamadas antigas sem prazo. Valem até o texto da fonte mudar (`hash_texto`). O painel não deve mostrar registros com `conferido`.
+- `dados/para_conferir.md`: a lista curta do que o usuário precisa olhar.
+- FINEP: a lista de documentos só aparece na página montada por JavaScript. Abrimos com o Chrome sem tela (já vem no GitHub). A consulta direta aos documentos responde 403 a anônimos, e a página usa uma credencial interna: não usar nem a credencial nem atalhos da API.
+- O selo garante o prazo, não o resto do edital.
+
 ## Crédito (`radar/credito.py`)
 - A lista é mantida à mão em `radar/linhas_credito.json`. O robô não descobre linhas novas: rever a lista a cada 3 meses.
 - Cada linha tem `provas`: frases copiadas da página oficial. O robô confere 2 vezes por semana se elas continuam lá. Se uma sumir, a linha vai para `conferir` e o GitHub avisa por e-mail até a lista ser corrigida.
@@ -53,6 +62,7 @@ Atualize esta lista ao concluir cada etapa.
 ## Como rodar
 - Instalar: `pip install -r requirements.txt`
 - Capturar tudo: `python -m radar.capturar` (ou só uma fonte: `python -m radar.capturar finep`)
+- Dar o selo de confiança: `python -m radar.confianca`
 - Conferir o crédito: `python -m radar.credito`
 - Testes: `python -m unittest discover tests`
 
@@ -137,7 +147,7 @@ Atualize esta lista ao concluir cada etapa.
 - Há rascunhos em `chamadas-para-testes`: ignorar.
 - "Publicado em" muitas vezes é a data da republicação. Só é gravado quando fica até 7 dias depois do início das inscrições.
 - Entram as chamadas do ano atual, do anterior e as que receberam propostas há menos de 2 anos.
-- **A hora-limite só está no PDF e não é capturada.** Quase sempre é 23h59, mas a CT-HIDRO 27/2026 fecha às 18h30.
+- A hora-limite só está no PDF; quem a lê é o selo de confiança. Quase sempre é 23h59, mas a CT-HIDRO 27/2026 fecha às 18h30.
 - Prazo: usar o da página da chamada. As notícias e os PDFs guardam o prazo antigo depois de uma prorrogação (ex.: CT-HIDRO 27/2026, notícia até 15/01 e página até 03/03/2027).
 - Doze abertas em 23/12/2026, todas com prazo futuro. Só a 39/2026 (MAI/DAI Embrapii, até 12/02/2027) exige empresa parceira; quem propõe é o coordenador da Unidade Embrapii. O resto é pesquisa acadêmica ou bolsa.
 

@@ -26,6 +26,9 @@ jobs:
       - name: Capturar
         id: captura
         run: python -m radar.capturar
+      - name: Dar o selo de confiança
+        if: ${{ !cancelled() && (steps.captura.outcome == 'success' || steps.captura.outcome == 'failure') }}
+        run: python -m radar.confianca
       - name: Conferir as linhas de crédito
         if: ${{ !cancelled() && (steps.captura.outcome == 'success' || steps.captura.outcome == 'failure') }}
         run: python -m radar.credito
