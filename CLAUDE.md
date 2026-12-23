@@ -25,6 +25,8 @@ Ordem aprovada pelo usuário em 23/12/2026:
 - [x] 7d. CNPq: captura sem IA
 - [ ] 7e. Banco do Nordeste e, em seguida, o painel (ordem pedida pelo usuário). Desenbahia fica para depois (exige liberar o site)
 
+**Confiança (proposta de 23/12/2026, aguardando o ok do usuário).** O usuário não quer ter de checar tudo à mão, e quer gastar poucos tokens. Ideia: um módulo só com código que busca o prazo num segundo lugar oficial (PDF, errata ou texto da página) e dá um selo a cada edital aberto: "confirmado", "uma fonte só" ou "conferir". Medição nos 24 abertos: 20 se confirmam em dois lugares. Ficam com um só: Finep Cooperativas, Finep SUS, FAPESB Marie Curie e Embrapii Interna 02. A Finep SUS exige cadastro até 15/01/2027, antes do prazo final de 04/03/2027: capturar também etapas anteriores e a hora-limite.
+
 Atualize esta lista ao concluir cada etapa.
 
 ## Decisões aprovadas (valem mais que a especificação abaixo quando houver conflito)
