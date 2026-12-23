@@ -6,7 +6,7 @@ Atualizado em 23/12/2026. Este arquivo é refeito a cada captura.
 
 ## Olhe estes
 
-- [FAPESB: DIRETRIZ FAPESB: CHAMADA MARIE SKLODOWSKA-CURIE (INTERCÂMBIO DE PESSOAL) - 2027](https://www.ba.gov.br/fapesb/editais/23607/diretriz-fapesb-chamada-marie-sklodowska-curie-intercambio-de-pessoal-2027) | prazo 13/04/2027. Só achei a data em um lugar oficial.
+- [FAPESB: EDITAL Nº 019/2026 – CIÊNCIA NA MESA 5: BASE DE DADOS E SISTEMAS DE INFORMAÇÕES PARA TOMADA DE DECISÃO EM SOBERANIA ALIMENTAR E NUTRICIONAL](https://www.ba.gov.br/fapesb/edital-no-0192026-ciencia-na-mesa-5-base-de-dados-e-sistemas-de-informacoes-para-tomada-de-decisao-em-soberania-alimentar-e-nutricional) | prazo 25/02/2027. Só achei a data em um lugar oficial.
 - [SENAI: MOVER – Aliança Industrial 2026](https://www.portaldaindustria.com.br/canais/plataforma-inovacao-para-industria/categoria/rota-2030-alianca-industrial/). Não achei o prazo em nenhum documento.
 - [SENAI: [SENAI/RJ] CONCURSO DE INOVAÇÃO PARA SOLUÇÕES EM EFICIÊNCIA ENERGÉTICA - (SENAI RJ/ENBPAR) - CHAMADA 3](https://www.portaldaindustria.com.br/canais/plataforma-inovacao-para-industria/categoria/chamada-regional-senai/). Não achei o prazo em nenhum documento.
 
