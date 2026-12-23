@@ -22,7 +22,8 @@ Ordem aprovada pelo usuário em 23/12/2026:
 - [x] 7a. FAPESB: captura sem IA (adiantada a pedido do usuário)
 - [x] 7b. Crédito: 22 linhas da FINEP e do BNDES, em categoria separada
 - [x] 7c. SENAI: captura sem IA
-- [ ] 7d. CNPq (investigado em 23/12/2026, conector ainda não escrito). Depois, Banco do Nordeste e, em seguida, o painel (ordem pedida pelo usuário). Desenbahia fica para depois (exige liberar o site)
+- [x] 7d. CNPq: captura sem IA
+- [ ] 7e. Banco do Nordeste e, em seguida, o painel (ordem pedida pelo usuário). Desenbahia fica para depois (exige liberar o site)
 
 Atualize esta lista ao concluir cada etapa.
 
@@ -126,11 +127,15 @@ Atualize esta lista ao concluir cada etapa.
 - É a mesma verba da FINEP (FNDCT). Em 23/12/2026 a chamada não aparecia na fonte FINEP.
 - Achado extra: a SECTI da Bahia tem editais próprios (https://www.ba.gov.br/secti/editais), como o INOVATEC 001/2026, já com resultados publicados. Candidata a fonte.
 
-## O que descobrimos do CNPq (investigado em 23/12/2026)
+## O que descobrimos do CNPq (investigado em 23/12/2026; conector em `radar/conectores/cnpq.py`)
 - O site fica em https://www.gov.br/cnpq/pt-br/chamadas. O endereço cnpq.br só redireciona. A API do gov.br (Plone) responde 401: ler o HTML.
 - Três listas: `abertas-para-submissao`, `analise-em-andamento` e `resultados-publicados` (esta paginada com `?b_start:int=20`, com centenas de chamadas antigas). Cada item fica em `#content-core .item`, com título em `h2.headline a` e "Inscrições: dd/mm/aaaa a dd/mm/aaaa". A data pode ter espaço no meio ("21 /12/2026") ou ano com 2 dígitos.
-- **As listas não são completas.** Sete chamadas de 2026 não apareceram nelas (03, 05, 08, 09, 12, 17 e 29; em `resultados-publicados` só lemos as 4 primeiras páginas), inclusive a 29/2026 (RHAE IA, Pesquisador na Empresa), a mais ligada a empresas. Testar também cada número em `todas-as-chamadas/chamadas-2026/chamada-no-NN-2026`.
-- Número que não existe devolve código 200 com o título "Conteúdo Restrito". Pode ser chamada ainda não publicada.
+- **A lista de resultados é instável:** a ordem muda entre as páginas, itens se repetem e outros somem (988 linhas, cerca de 930 endereços, e o conjunto muda a cada leitura). O conector soma: as três listas inteiras, a busca pelo número (`chamadas-AAAA/chamada-no-NN-AAAA`, ano atual e anterior) e as chamadas já guardadas.
+- Número que não existe devolve 404 (2025) ou código 200 com o título "Conteúdo Restrito" (2026). Em 23/12/2026, não abriam os números 04, 10, 26 e 28 de 2026.
+- Há rascunhos em `chamadas-para-testes`: ignorar.
+- "Publicado em" muitas vezes é a data da republicação. Só é gravado quando fica até 7 dias depois do início das inscrições.
+- Entram as chamadas do ano atual, do anterior e as que receberam propostas há menos de 2 anos.
+- **A hora-limite só está no PDF e não é capturada.** Quase sempre é 23h59, mas a CT-HIDRO 27/2026 fecha às 18h30.
 - Prazo: usar o da página da chamada. As notícias e os PDFs guardam o prazo antigo depois de uma prorrogação (ex.: CT-HIDRO 27/2026, notícia até 15/01 e página até 03/03/2027).
 - Doze abertas em 23/12/2026, todas com prazo futuro. Só a 39/2026 (MAI/DAI Embrapii, até 12/02/2027) exige empresa parceira; quem propõe é o coordenador da Unidade Embrapii. O resto é pesquisa acadêmica ou bolsa.
 

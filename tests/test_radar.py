@@ -2,14 +2,16 @@ import json
 import tempfile
 import types
 import unittest
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 from pathlib import Path
 
 import requests
+from bs4 import BeautifulSoup
 
 from radar import armazenamento, credito
 from radar.capturar import conferir_quantidade, executar
-from radar.conectores import embrapii, fapesb, finep, senai
+from radar.conectores import cnpq, embrapii, fapesb, finep, senai
 from radar.deduplicar import juntar, marcar_parecidos
 from radar.modelo import atualizar_status, novo_registro
 from radar.util import BRASILIA, normalizar_url
@@ -188,6 +190,50 @@ class Fapesb(unittest.TestCase):
     def test_data_de_inicio_com_ano_errado(self):
         self.assertEqual(fapesb._publicacao({"criado": "2025-05-20", "inicio": "2026-05-19"}),
                          "2025-05-20")
+
+
+class Cnpq(unittest.TestCase):
+    def pagina(self, corpo, titulo="Chamada CNPq Nº 7/2026 - Teste"):
+        return BeautifulSoup(f'<div id="content"><h1>{titulo}</h1>{corpo}</div>', "html.parser")
+
+    def ler(self, corpo, situacao=None):
+        return cnpq.converter(cnpq.PASTAS + "chamadas-2026/chamada-no-07-2026/x",
+                              self.pagina(corpo), situacao)
+
+    def test_prazo_e_publicacao(self):
+        r = self.ler("Publicado em 21/12/2026 10h Inscrições: 21 /12/2026 a 15/02/2027", "aberta")
+        self.assertEqual((r["prazo"], r["data_publicacao"], r["codigo_edital"]),
+                         ("2027-02-15", "2026-12-21", "07/2026"))
+        self.assertEqual(self.ler("Inscrições: 30/06/26 a 30/09/26")["prazo"], "2026-09-30")
+
+    def test_prazo_riscado_e_pagina_republicada(self):
+        r = self.ler("Publicado em 16/10/2026 <s>Inscrições: 01/08/2026 a 01/09/2026</s>"
+                     "Inscrições: 01/08/2026 a 05/09/2026")
+        self.assertEqual((r["prazo"], r["data_publicacao"]), ("2026-09-05", None))
+
+    def test_duas_rodadas_pedem_conferencia(self):
+        r = self.ler("Inscrição primeira rodada: 01/02/2026 a 01/03/2026 "
+                     "Inscrição segunda rodada: 01/12/2026 a 01/02/2027", "encerrada")
+        atualizar_status(r, AGORA)
+        self.assertEqual((r["prazo"], r["status"]), ("2027-02-01", "aberto"))
+        self.assertTrue(r["conferir"])
+
+    def test_sem_prazo_nao_inventa(self):
+        r = self.ler("Inscrições abertas em 01/02/2027")
+        self.assertIsNone(r["prazo"])
+        self.assertTrue(r["avisos"])
+
+    def test_procura_pelo_numero(self):
+        base = cnpq.PASTAS + "chamadas-2026/chamada-no-"
+        def baixar(url, opcional=False):
+            if url == base + "02-2026":
+                return BeautifulSoup(f'<h1>Nº 02</h1><div id="content-core"><a href="{url}/pag">x</a>'
+                                     f'<a href="{url}/a.pdf/view">y</a></div>', "html.parser")
+            if url == base + "03-2026":
+                return BeautifulSoup("<h1>Conteúdo Restrito</h1>", "html.parser")
+        with ThreadPoolExecutor(1) as fila:
+            achadas = cnpq.procurar_numeros(baixar, fila, {base + "01-2026/p": {}}, 2026)
+        self.assertEqual(achadas, {base + "02-2026/pag"})
 
 
 class Senai(unittest.TestCase):

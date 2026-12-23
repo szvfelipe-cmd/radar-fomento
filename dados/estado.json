@@ -26,5 +26,12 @@
   "ultima_tentativa": "2026-12-23T17:04-03:00",
   "erro": null,
   "revisar": []
+ },
+ "cnpq": {
+  "total_na_fonte": 71,
+  "ultimo_sucesso": "2026-12-23T17:35-03:00",
+  "ultima_tentativa": "2026-12-23T17:35-03:00",
+  "erro": null,
+  "revisar": []
  }
 }
