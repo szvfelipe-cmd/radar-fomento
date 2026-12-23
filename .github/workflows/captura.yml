@@ -1,0 +1,39 @@
+name: Captura de editais
+
+on:
+  schedule:
+    # Segunda e quinta, 6h17 em Brasília (o GitHub usa UTC, 3 horas a mais).
+    - cron: "17 9 * * 1,4"
+  workflow_dispatch: # botão "Run workflow", para rodar na hora
+
+permissions:
+  contents: write
+
+concurrency:
+  group: captura
+
+jobs:
+  capturar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: pip install -r requirements.txt
+      - run: python -m unittest discover tests
+      - name: Capturar
+        id: captura
+        run: python -m radar.capturar
+      - name: Salvar os dados
+        # Se uma fonte falhar, salva as outras. O aviso de falha continua valendo.
+        if: ${{ !cancelled() && (steps.captura.outcome == 'success' || steps.captura.outcome == 'failure') }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dados
+          git diff --cached --quiet && exit 0
+          git commit -m "Atualiza editais"
+          git pull --rebase
+          git push

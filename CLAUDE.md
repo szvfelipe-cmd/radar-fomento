@@ -25,6 +25,7 @@ Atualize esta lista ao concluir cada etapa.
 7. Mudanças de prazo ficam em `historico_prazo`. Prorrogação é notícia.
 8. Campo `revisado` e aviso no painel de que o resumo foi feito por IA.
 9. Antes de escrever cada conector, avaliar: BNDES (uma lista manual pode bastar), CNPq (muita bolsa acadêmica), EMBRAPII (chamadas podem ser para credenciar unidades, não para empresas).
+10. Captura 2 vezes por semana (segunda e quinta, 6h17), no lugar de 1. A captura não usa IA nem gasta tokens. Arquivo: `.github/workflows/captura.yml`.
 
 ## Como rodar
 - Instalar: `pip install -r requirements.txt`
