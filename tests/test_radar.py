@@ -6,7 +6,7 @@ from pathlib import Path
 
 from radar import armazenamento
 from radar.capturar import conferir_quantidade, executar
-from radar.conectores import finep
+from radar.conectores import embrapii, finep
 from radar.deduplicar import juntar, marcar_parecidos
 from radar.modelo import atualizar_status, novo_registro
 from radar.util import BRASILIA, normalizar_url
@@ -32,13 +32,12 @@ class Status(unittest.TestCase):
         self.assertEqual(reg(prazo="2026-12-23", prazo_hora="13:00")["status"], "aberto")
         self.assertEqual(reg(prazo="2026-12-23")["status"], "aberto")
 
-    def test_sem_prazo(self):
-        antigo = reg(prazo=None, data_publicacao="2015-10-13")
-        self.assertEqual(antigo["status"], "encerrado")
-        self.assertTrue(antigo["conferir"])
-        self.assertEqual(reg(prazo=None)["status"], "aberto")
-        continuo = reg(prazo=None, data_publicacao="2015-10-13", modalidade="fluxo contínuo")
-        self.assertEqual(continuo["status"], "aberto")
+    def test_sem_prazo_nao_chuta(self):
+        r = reg(prazo=None, modalidade=None)
+        self.assertEqual(r["status"], "a confirmar")
+        self.assertTrue(r["conferir"])
+        self.assertEqual(reg(prazo=None, modalidade="fluxo contínuo")["status"], "aberto")
+        self.assertEqual(reg(prazo=None, situacao_fonte="encerrada")["status"], "encerrado")
 
 
 class Deduplicacao(unittest.TestCase):
@@ -66,6 +65,25 @@ class Deduplicacao(unittest.TestCase):
         c = juntar(g, t, [reg(), outra, repetida], AGORA)
         self.assertEqual((len(g), len(t), c["duplicados"]), (2, 2, 1))
 
+    def test_sumiu_do_site_fica_guardado(self):
+        g, t = [], {}
+        juntar(g, t, [reg(), reg(id_fonte="2", titulo="Outro")], AGORA)
+        juntar(g, t, [reg()], AGORA)
+        self.assertEqual([r["sumiu_em"] for r in g], [None, "2026-12-23"])
+        juntar(g, t, [reg(), reg(id_fonte="2", titulo="Outro")], AGORA)
+        self.assertIsNone(g[1]["sumiu_em"])
+
+    def test_endereco_mudou(self):
+        g, t = [], {}
+        juntar(g, t, [reg()], AGORA)
+        juntar(g, t, [reg(id_fonte="novo", link_publico="https://x.br/novo")], AGORA)
+        self.assertEqual((len(g), g[0]["link_publico"]), (1, "https://x.br/novo"))
+
+    def test_antigo_sem_prazo_nao_e_descartado(self):
+        g = []
+        juntar(g, {}, [reg(prazo=None, modalidade=None, data_publicacao="2015-10-13")], AGORA)
+        self.assertEqual(len(g), 1)
+
     def test_parecidos(self):
         a = reg(titulo="Mais Inovação Brasil Transformação Mineral")
         b = reg(titulo="Mais Inovação Brasil - Transformações Mineral")
@@ -91,6 +109,54 @@ class Finep(unittest.TestCase):
         self.assertEqual((r["codigo_edital"], r["tipo_apoio"]), ("05/2022", "subvenção"))
         self.assertEqual(r["publico"], ["ICT", "empresa"])
         self.assertEqual(r["link_publico"], "https://www.finep.gov.br/e/chamada-publica/222684/7")
+
+
+    def test_avisa_quando_texto_e_api_discordam(self):
+        texto = "Prazo para envio das propostas: 20/02/2026."
+        self.assertTrue(finep._avisos(texto, "2026-08-31"))
+        self.assertFalse(finep._avisos(texto, "2026-02-20"))
+
+
+class Embrapii(unittest.TestCase):
+    PAGINA = """<style>.chamadas-publicas-content p{}</style>
+      <h1>Chamada Pública Unidades Embrapii nº 01/2026</h1>
+      <script>{"datePublished":"2026-12-03T10:00:00"}</script>
+      <div class="x chamadas-publicas-content"><p>Texto. %s</p><table>
+      <tr><td>Atividade</td><td>Prazos</td></tr>
+      <tr><td>Abertura do processo de seleção</td><td>02/12/2026</td></tr>
+      <tr><td>Resultado da submissão</td><td>01/01/2027</td></tr>%s
+      </table></div>"""
+    LINHA = "<tr><td>Submissão da proposta (Etapa 1)</td><td>%s</td></tr>"
+
+    def converter(self, linhas, texto=""):
+        r = embrapii.converter("https://embrapii.org.br/chamadas-publicas/abc/",
+                               (self.PAGINA % (texto, linhas)).encode())
+        atualizar_status(r, AGORA)
+        return r
+
+    def test_primeira_etapa(self):
+        r = self.converter(self.LINHA % "22/01/2027" + self.LINHA % "19/03/2027")
+        self.assertEqual((r["prazo"], r["data_publicacao"]), ("2027-01-22", "2026-12-02"))
+        self.assertEqual((r["status"], r["publico"], r["id_fonte"]), ("aberto", ["ICT"], "abc"))
+        self.assertIn("22/01/2027", r["prazo_origem"])
+
+    def test_sem_data_legivel_nao_inventa(self):
+        for celula in ("A definir", "32/01/2027", "<s>22/01/2027</s>"):
+            r = self.converter(self.LINHA % celula)
+            self.assertEqual((r["prazo"], r["status"]), (None, "a confirmar"))
+
+    def test_datas(self):
+        for texto, certa in (
+            ("De 18 de novembro 2026 a 12 de fevereiro 2027", "2027-02-12"),
+            ("29/04 a 03/06/2026", "2026-06-03"),
+            ("1º de março de 2027", "2027-03-01"),
+        ):
+            self.assertEqual(embrapii.ultima_data(texto), certa)
+
+    def test_encerrada(self):
+        r = self.converter(self.LINHA % "22/01/2027", "CHAMADA ENCERRADA")
+        self.assertEqual(r["status"], "encerrado")
+        self.assertTrue(r["conferir"])
 
 
 class Falhas(unittest.TestCase):

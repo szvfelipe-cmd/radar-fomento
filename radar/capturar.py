@@ -8,7 +8,7 @@ import traceback
 
 from . import armazenamento, conectores
 from .deduplicar import juntar, marcar_parecidos
-from .modelo import atualizar_status
+from .modelo import CAMPOS, atualizar_status
 from .util import agora
 
 
@@ -23,7 +23,7 @@ def conferir_quantidade(quantidade, anterior):
 def executar(nomes, pasta=armazenamento.PASTA, carregar=conectores.carregar):
     """Devolve a lista de fontes que falharam."""
     pasta.mkdir(parents=True, exist_ok=True)
-    registros = armazenamento.ler("editais.json", [], pasta)
+    registros = [{**CAMPOS, **r} for r in armazenamento.ler("editais.json", [], pasta)]
     textos = armazenamento.ler("textos.json", {}, pasta)
     estado = armazenamento.ler("estado.json", {}, pasta)
     momento = agora()
@@ -59,7 +59,8 @@ def executar(nomes, pasta=armazenamento.PASTA, carregar=conectores.carregar):
     armazenamento.gravar("estado.json", estado, pasta)
     armazenamento.gravar_csv(registros, pasta)
     abertos = sum(r["status"] == "aberto" for r in registros)
-    print(f"Total guardado: {len(registros)} editais, {abertos} abertos")
+    confirmar = sum(r["status"] == "a confirmar" for r in registros)
+    print(f"Total guardado: {len(registros)} editais, {abertos} abertos, {confirmar} a confirmar")
     return falhas
 
 

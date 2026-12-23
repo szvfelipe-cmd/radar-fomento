@@ -9,14 +9,18 @@ DIAS_HISTORICO = 730
 SEMELHANCA = 0.92
 # Campos em que a fonte manda. Os demais (IA e revisão) são preservados.
 DA_FONTE = (
-    "codigo_edital", "titulo", "tema_fonte", "data_publicacao", "prazo",
-    "prazo_hora", "situacao_fonte", "link_publico", "hash_texto",
+    "id_fonte", "codigo_edital", "titulo", "tema_fonte", "tipo_fonte",
+    "data_publicacao", "prazo", "prazo_hora", "prazo_origem", "situacao_fonte",
+    "avisos", "link_publico", "hash_texto",
 )
+
+FORA = {"chave", "status", "conferir", "data_captura", "data_atualizacao"}
 
 
 def juntar(guardados, textos, capturados, momento):
     """Altera guardados e textos no lugar. Devolve a contagem do que ocorreu."""
     hoje = momento.date().isoformat()
+    ids_na_fonte = {(n["orgao"], n["id_fonte"]) for n in capturados}
     por_id = {(r["orgao"], r["id_fonte"]): r for r in guardados if r["id_fonte"]}
     por_chave = {r["chave"]: r for r in guardados}
     contagem = {"novos": 0, "alterados": 0, "duplicados": 0, "antigos": 0}
@@ -26,7 +30,8 @@ def juntar(guardados, textos, capturados, momento):
         velho = por_id.get((novo["orgao"], novo["id_fonte"])) if novo["id_fonte"] else None
         if velho is None and novo["chave"] in por_chave:
             igual = por_chave[novo["chave"]]
-            if not novo["id_fonte"]:
+            # Sem número, ou o endereço antigo saiu do ar: é o mesmo edital.
+            if not novo["id_fonte"] or (igual["orgao"], igual["id_fonte"]) not in ids_na_fonte:
                 velho = igual
             elif igual["data_publicacao"] == novo["data_publicacao"]:
                 contagem["duplicados"] += 1
@@ -38,6 +43,8 @@ def juntar(guardados, textos, capturados, momento):
             if _atualizar(velho, novo, hoje):
                 contagem["alterados"] += 1
             textos[velho["chave"]] = texto
+            if novo["id_fonte"]:
+                por_id[(novo["orgao"], novo["id_fonte"])] = velho
             continue
 
         if _antigo(novo, momento):
@@ -50,12 +57,21 @@ def juntar(guardados, textos, capturados, momento):
         if novo["id_fonte"]:
             por_id[(novo["orgao"], novo["id_fonte"])] = novo
         contagem["novos"] += 1
+
+    # Nada é apagado: o que saiu do site fica guardado e marcado.
+    orgaos = {n["orgao"] for n in capturados}
+    for r in guardados:
+        if r["orgao"] in orgaos and r["id_fonte"]:
+            if (r["orgao"], r["id_fonte"]) in ids_na_fonte:
+                r["sumiu_em"] = None
+            else:
+                r["sumiu_em"] = r["sumiu_em"] or hoje
     return contagem
 
 
 def _antigo(r, momento):
     """Encerrado e publicado há mais de 2 anos: não entra no Radar."""
-    if r["status"] == "aberto" or not r["data_publicacao"]:
+    if r["status"] != "encerrado" or not r["data_publicacao"]:
         return False
     idade = momento.date() - date.fromisoformat(r["data_publicacao"])
     return idade.days > DIAS_HISTORICO
@@ -69,6 +85,11 @@ def _atualizar(velho, novo, hoje):
         )
     for campo in mudou:
         velho[campo] = novo[campo]
+    # Preenche o que estava vazio, sem mexer no que a IA ou você já escreveram.
+    for campo, valor in novo.items():
+        if velho.get(campo) is None and valor is not None and campo not in FORA:
+            velho[campo] = valor
+            mudou.append(campo)
     # A modalidade depende do prazo, então acompanha a fonte quando ele muda.
     if "prazo" in mudou:
         velho["modalidade"] = novo["modalidade"]

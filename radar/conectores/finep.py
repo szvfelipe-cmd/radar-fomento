@@ -6,6 +6,7 @@ Cuidados descobertos na investigação (dez/2026):
 - A hora de prazoProposto vem com "Z" (UTC), mas já é o horário de Brasília.
 - Títulos se repetem entre edições. O "id" é o identificador confiável.
 - "regiao" é quase sempre "Todo Brasil", mesmo em chamadas regionais.
+  Por isso "Todo Brasil" não é gravado como abrangência nacional.
 """
 import re
 
@@ -36,7 +37,8 @@ def capturar():
         itens += dados["items"]
         ultima = dados["lastPage"]
         pagina += 1
-    if len(itens) < dados["totalCount"]:
+    # Conta números diferentes: um item repetido entre páginas esconderia outro.
+    if len({i["id"] for i in itens}) != dados["totalCount"]:
         raise RuntimeError(f"FINEP: vieram {len(itens)} de {dados['totalCount']} chamadas")
     return [converter(i) for i in itens]
 
@@ -56,15 +58,16 @@ def converter(item):
         codigo_edital=codigo[0] if codigo else None,
         titulo=titulo,
         tema_fonte=_opcao(item, "temaPrincipal", "name"),
-        tipo_apoio=(
-            "subvenção" if re.search(r"subven[cç][aã]o\s+econ[oô]mica", tudo, re.I) else None
-        ),
-        modalidade="fluxo contínuo" if continuo else "chamada com prazo",
+        tipo_fonte=_opcao(item, "tipoDeOportunidade", "name"),
+        tipo_apoio=_tipo_apoio(tudo),
+        modalidade="chamada com prazo" if prazo else "fluxo contínuo" if continuo else None,
         publico=_publico(item),
-        abrangencia="nacional" if regiao in (None, "Todo Brasil") else regiao,
+        abrangencia=None if regiao == "Todo Brasil" else regiao,
         data_publicacao=(item.get("dataDePublicacao") or "")[:10] or None,
         prazo=prazo[:10] or None,
         prazo_hora=prazo[11:16] or None,
+        prazo_origem=f"API da FINEP: {prazo[:16]}" if prazo else None,
+        avisos=_avisos(texto, prazo[:10]),
         situacao_fonte=_opcao(item, "situacao", "key"),
         link_publico=PAGINA.format(id=item["id"]),
     )
@@ -78,3 +81,22 @@ def _publico(item):
     chaves = [p["key"] for p in item.get("publicoAlvo") or []]
     achados = {"empresa" if c.startswith("empresa") else PUBLICOS.get(c, "outro") for c in chaves}
     return sorted(achados) or None
+
+
+def _tipo_apoio(tudo):
+    """Só afirma subvenção quando o texto diz isso e não fala também em crédito."""
+    if re.search(r"\bcr[eé]dito\b", tudo, re.I):
+        return None
+    return "subvenção" if re.search(r"subven[cç][aã]o\s+econ[oô]mica", tudo, re.I) else None
+
+
+def _avisos(texto, prazo):
+    """Compara o prazo da API com as datas de proposta escritas no texto."""
+    citadas = {
+        f"{a}-{m}-{d}"
+        for d, m, a in re.findall(r"propostas?[^.]{0,60}?(\d{2})/(\d{2})/(20\d\d)", texto, re.I)
+    }
+    if citadas and prazo not in citadas:
+        datas = ", ".join("/".join(reversed(c.split("-"))) for c in sorted(citadas))
+        return [f"O texto cita outra data de proposta: {datas}."]
+    return []

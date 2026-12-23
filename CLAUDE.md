@@ -2,12 +2,20 @@
 
 > Este arquivo é lido automaticamente pelo Claude Code no início de cada sessão.
 
+## Regra número 1: confiabilidade
+O usuário pediu: não perder nenhuma informação e não trazer informação que não existe. Vale para todo o projeto.
+- **Não inventar:** campo sem confirmação na fonte fica vazio. Status sem prazo conhecido é "a confirmar". Nunca preencher por suposição.
+- **Poder conferir:** `prazo_origem` guarda de onde saiu o prazo. Dúvidas aparecem em `conferir`.
+- **Não perder:** comparar o total capturado com o total da fonte. Edital que some do site fica guardado, com `sumiu_em`. Captura incompleta é falha, nunca sucesso parcial.
+- **IA (quando chegar):** só pode usar o texto do edital. Valor e outros dados concretos precisam vir com o trecho do texto que os comprova, e o código confere se o trecho existe. Sem trecho, o campo fica vazio.
+- **Antes de entregar uma fonte:** conferir todos os registros guardados contra as páginas oficiais, por um caminho diferente do conector.
+
 ## Situação atual
 Ordem aprovada pelo usuário em 23/12/2026:
 - [x] Plano revisado aprovado
 - [x] 1. FINEP: captura sem IA
 - [x] 2. Agendamento no GitHub Actions: testado em 23/12/2026, a FINEP aceita os servidores do GitHub. Falta o usuário confirmar o aviso de falha por e-mail
-- [ ] 3. EMBRAPII
+- [x] 3. EMBRAPII: captura sem IA
 - [ ] 4. Classificação com IA (o usuário configura a chave do Gemini no computador dele; não pedir antes disso)
 - [ ] 5. Curadoria em arquivo separado e primeiro rascunho da edição do LinkedIn
 - [ ] 6. Painel público
@@ -44,14 +52,14 @@ Atualize esta lista ao concluir cada etapa.
 - Paginar até `lastPage`: são 481 chamadas, mais do que cabe numa página de 250.
 - `situacao` = "aberta" não é confiável. Das 26 "abertas" guardadas em 23/12/2026, só 4 ainda recebiam propostas. O prazo decide.
 - A hora do prazo vem marcada como UTC, mas já é horário de Brasília. Não converter.
-- Sem prazo e sem fluxo contínuo: conta como aberto só por 180 dias, com aviso no campo `conferir`.
+- Sem prazo e sem fluxo contínuo: status "a confirmar".
 - Página pública: `https://www.finep.gov.br/e/chamada-publica/222684/{id}`.
-- `regiao` é quase sempre "Todo Brasil", mesmo em chamada regional. A IA deve definir abrangência e `regiao_nordeste` pelo texto.
+- `regiao` é quase sempre "Todo Brasil", mesmo em chamada regional. Por isso "Todo Brasil" não é gravado. A IA deve definir abrangência e `regiao_nordeste` pelo texto.
 - Há prazos intermediários só no texto (ex.: cadastro prévio).
 - As linhas permanentes de crédito não estão na API. Ficam em https://www.finep.gov.br/financiamento-via-credito. Falta decidir como incluir.
 
-## O que descobrimos da EMBRAPII (investigado em 23/12/2026; conector ainda não escrito)
-- Lista: usar https://embrapii.org.br/chamadas_publicas-sitemap.xml (36 chamadas). A página /transparencia/ mostra só 34 delas.
+## O que descobrimos da EMBRAPII (conector em `radar/conectores/embrapii.py`)
+- Lista: usar https://embrapii.org.br/chamadas_publicas-sitemap.xml (36 chamadas). A página /transparencia/ mostra só 34 delas. O conector soma as duas listas.
 - As chamadas não estão na API do WordPress. Ler a página HTML de cada uma: título no `h1`, texto em `div.chamadas-publicas-content`, publicação em `datePublished`.
 - O seletor também aparece no CSS da página. Buscar a `div`, não o nome solto.
 - Prazo: tabela "Cronograma", primeira linha de submissão ou envio (etapa 1). Há datas 05/03/2027, "12 de fevereiro 2027" e intervalos (vale a data final).
@@ -122,7 +130,7 @@ API do Google Gemini, modelo Flash-Lite, na camada gratuita. Regras de economia:
 - valor (quando houver)
 - data_publicacao
 - prazo
-- status: aberto | encerrado
+- status: aberto | encerrado | a confirmar (acrescentado pela regra número 1)
 - link_publico (página oficial para humanos, nunca endereço de API)
 - foco_industria (verdadeiro/falso)
 - regiao_nordeste (verdadeiro/falso)
