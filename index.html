@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Radar de Fomento</title>
+<meta name="description" content="Editais e linhas de crédito para inovação no Brasil, com prazos conferidos em documentos oficiais.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1b1e);--ink:light-dark(#14262a,#e9f1f1);--sub:light-dark(#4d6166,#a5b8bb);--line:light-dark(#d5dedf,#2b4146);--teal:#0b4a55;--link:light-dark(#0b5f6d,#7fd0dc);--hot:light-dark(#b93a0c,#ff9b6e);--soft:light-dark(#fdeee6,#3a2219)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Libre Franklin",system-ui,"Segoe UI",Roboto,sans-serif}
+header{background:var(--teal);color:#fff}
+.w{max-width:1080px;margin:auto;padding:0 max(16px,3vw)}
+header .w{padding-block:28px 0}
+h1{font-size:clamp(32px,5vw,46px);line-height:1.05;margin:0 0 8px;font-weight:800}
+header p{margin:0 0 20px;max-width:62ch}
+nav{display:flex;gap:4px}
+nav button{border:0;background:none;color:#fff;font:inherit;font-size:17px;font-weight:600;padding:14px 18px;min-height:46px;border-radius:8px 8px 0 0;cursor:pointer}
+nav button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+form{display:flex;flex-wrap:wrap;gap:10px;padding:20px 0 6px;align-items:center}
+input[type=search],select{font:inherit;height:44px;padding:0 12px;border:1px solid var(--sub);border-radius:6px;background:var(--bg);color:var(--ink);max-width:100%}
+input[type=search]{flex:1 1 220px}
+label{display:flex;gap:8px;align-items:center;min-height:44px;cursor:pointer}
+label input{width:20px;height:20px;accent-color:var(--teal)}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+#n{color:var(--sub);margin:6px 0 4px}
+#saude:not(:empty){background:var(--soft);padding:10px 14px;border-radius:6px;margin-top:16px}
+ul{list-style:none;margin:0;padding:0}
+#lista>li{display:grid;grid-template-columns:116px minmax(0,1fr);gap:18px;padding:20px 0;border-top:1px solid var(--line)}
+.d{color:var(--sub);font-size:14px;line-height:1.3}
+.d b{display:block;font-size:38px;line-height:1;color:var(--ink);font-weight:800}
+.d.t b{font-size:19px;line-height:1.2}
+.breve b,.breve{color:var(--hot)}
+h2{font-size:19px;line-height:1.3;margin:2px 0 6px}
+h2 a{color:var(--ink);text-decoration-color:var(--line);text-underline-offset:3px}h2 a:hover{color:var(--link)}
+.m{color:var(--sub);font-size:15px;margin:0}
+.a{background:var(--soft);border-radius:6px;padding:8px 12px;margin:10px 0 0;font-size:15px}
+details{margin-top:8px;font-size:15px}summary{cursor:pointer;color:var(--link);padding:6px 0}
+details p{margin:4px 0;overflow-wrap:anywhere}
+footer{border-top:1px solid var(--line);margin-top:30px;padding:22px 0 48px;color:var(--sub);font-size:15px}
+a{color:var(--link)}[hidden]{display:none!important}
+@media(max-width:560px){#lista>li{grid-template-columns:1fr;gap:8px}.d{display:flex;gap:8px;align-items:baseline}.d b{font-size:26px}select{flex:1 1 140px}}
+</style>
+</head>
+<body>
+<header><div class="w">
+<h1>Radar de Fomento</h1>
+<p>Editais e crédito para inovação no Brasil. Os prazos são conferidos em documentos oficiais.</p>
+<nav role="tablist"><button role="tab" id="t-editais" aria-selected="true">Editais</button><button role="tab" id="t-credito" aria-selected="false">Crédito</button></nav>
+</div></header>
+<main class="w">
+<div id="saude" role="status"></div>
+<form id="f" onsubmit="return false">
+<input type="search" id="busca" placeholder="Buscar" aria-label="Buscar">
+<select id="fonte" aria-label="Fonte"></select>
+<select id="sit" aria-label="Situação" data-so="editais"><option value="aberto">Abertos</option><option value="a confirmar">Prazo a confirmar</option><option value="encerrado">Encerrados</option></select>
+<select id="tema" aria-label="Tema" data-so="credito"></select>
+<label data-so="editais"><input type="checkbox" id="breve">Fecha em 15 dias</label>
+<label data-so="editais"><input type="checkbox" id="ne">Bahia e Nordeste</label>
+<label data-so="credito"><input type="checkbox" id="ind">Indústria</label>
+</form>
+<p id="n" aria-live="polite">Carregando…</p>
+<ul id="lista"></ul>
+</main>
+<footer><div class="w">
+<p id="quando"></p>
+<p>Projeto pessoal, feito com dados públicos. Antes de se inscrever, leia sempre o edital no site oficial.</p>
+<p id="sugerir" hidden><a>Sugerir um edital</a></p>
+</div></footer>
+<script>
+{
+const FORMULARIO = ''; // endereço do Google Forms; vazio = botão escondido
+const NO_AR = 'https://raw.githubusercontent.com/szvfelipe-cmd/radar-fomento/main/dados/';
+const TEMAS = ['','Transição energética','Mineração','Metalurgia e materiais','Indústria 4.0 e IA','Eficiência energética','Economia circular','Água e meio ambiente','Outros'];
+const $ = i => document.getElementById(i);
+const e = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const elo = u => /^https?:\/\//.test(u || '') ? e(u) : '#';
+const sem = s => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const br = d => d ? d.slice(0, 10).split('-').reverse().join('/') : '';
+const agora = new Date();
+const hoje = agora.toLocaleDateString('sv-SE', {timeZone: 'America/Sao_Paulo'});
+const dias = d => Math.round((Date.parse(d) - Date.parse(hoje)) / 864e5);
+const hora = r => r.hora_limite || r.prazo_hora;
+let D = {editais: [], credito: []}, aba = 'editais';
+
+// O prazo decide na hora da visita. O dado guardado pode ter alguns dias.
+const situacao = r => r.status === 'encerrado' ? 'encerrado'
+  : r.prazo ? (agora > new Date(`${r.prazo}T${hora(r) || '23:59'}:59-03:00`) ? 'encerrado' : 'aberto') : r.status;
+
+async function ler(nome) {
+  const lugares = location.hostname.endsWith('github.io') ? [NO_AR, 'dados/'] : ['dados/'];
+  for (const l of lugares) try { const r = await fetch(l + nome, {cache: 'no-cache'}); if (r.ok) return await r.json(); } catch {}
+  throw nome;
+}
+
+function quando(r) {
+  if (r.sit === 'encerrado') return `<div class="d t"><b>Encerrado</b>${br(r.prazo)}</div>`;
+  if (!r.prazo) return `<div class="d t"><b>${r.sit === 'aberto' ? 'Fluxo contínuo' : 'Prazo a confirmar'}</b></div>`;
+  const n = dias(r.prazo);
+  return `<div class="d ${n <= 15 ? 'breve' : ''}"><b>${n || 'Hoje'}</b>${n ? (n > 1 ? 'dias' : 'dia') : 'último dia'}</div>`;
+}
+
+const SELO = {'confirmado': 'Prazo confirmado em dois lugares oficiais', 'uma fonte só': 'Prazo visto em um só lugar oficial', 'conferir': 'Prazo não confirmado'};
+function edital(r) {
+  const h = hora(r), aberto = r.sit !== 'encerrado', hist = (r.historico_prazo || []).length;
+  const linha = [r.orgao, r.prazo && `até ${br(r.prazo)}${h ? ` às ${h}` : ''}`, (r.publico || []).join(', '), r.valor].filter(Boolean);
+  const avisos = aberto ? [r.alerta, ...(r.avisos || []), hist && 'O prazo deste edital já mudou.', r.sumiu_em && `Não aparece mais no site da fonte desde ${br(r.sumiu_em)}.`].filter(Boolean) : [];
+  const prova = aberto && r.confianca ? `<details><summary>${e(SELO[r.confianca])}</summary><p>${e(r.confianca_motivo)}</p>${r.confianca_prova ? `<p>${e(r.confianca_prova)}</p>` : ''}${r.prazo_origem ? `<p>Na fonte: ${e(r.prazo_origem)}</p>` : ''}</details>` : '';
+  return `<li>${quando(r)}<div><h2><a href="${elo(r.link_publico)}" target="_blank" rel="noopener">${e(r.titulo)}</a></h2><p class="m">${linha.map(e).join(' · ')}</p>${avisos.map(a => `<p class="a">${e(a)}</p>`).join('')}${prova}</div></li>`;
+}
+function credito(r) {
+  const linha = (r.temas || []).map(t => TEMAS[t]);
+  return `<li><div class="d t"><b>${e(r.orgao)}</b>${e(r.programa)}</div><div><h2><a href="${elo(r.link_publico)}" target="_blank" rel="noopener">${e(r.nome)}</a></h2><p>${e(r.para_que)}</p><p class="m">${e(linha.join(' · ') || 'Qualquer tema')}</p>
+${r.alerta ? `<p class="a">${e(r.alerta)}</p>` : ''}${r.conferir ? '<p class="a">A página oficial mudou. Dados em conferência.</p>' : ''}
+<details><summary>Quem pode, valor e como pedir</summary>${[['Quem pode', r.quem_pode], ['Valor', r.valor || 'Não informado na página'], ['Como pedir', r.como_pedir], ['Nordeste', r.vantagem_nordeste], ['Conferido em', br(r.verificado_em)]].filter(x => x[1]).map(([k, v]) => `<p><b>${k}:</b> ${e(v)}</p>`).join('')}</details></div></li>`;
+}
+
+function mostrar() {
+  const q = sem($('busca').value).split(/\s+/), fonte = $('fonte').value;
+  let L = D[aba].filter(r => (!fonte || r.orgao === fonte) && q.every(p => r.busca.includes(p)));
+  if (aba === 'editais') {
+    const s = $('sit').value;
+    L = L.filter(r => r.sit === s && (!$('ne').checked || r.regiao_nordeste)
+      && (!$('breve').checked || r.prazo && r.sit === 'aberto' && dias(r.prazo) <= 15));
+    const k = r => r.prazo || (s === 'encerrado' ? '0' : '9');
+    L.sort((a, b) => (s === 'encerrado' ? -1 : 1) * k(a).localeCompare(k(b)));
+  } else {
+    const t = +$('tema').value;
+    L = L.filter(r => (!t || !r.temas.length || r.temas.includes(t)) && (!$('ind').checked || r.foco_industria));
+  }
+  $('n').textContent = L.length ? `${L.length} ${aba === 'editais' ? (L.length > 1 ? 'editais' : 'edital') : (L.length > 1 ? 'linhas de crédito' : 'linha de crédito')}` : 'Nada encontrado com esses filtros.';
+  $('lista').innerHTML = L.map(aba === 'editais' ? edital : credito).join('');
+}
+function trocar(nova) {
+  aba = nova;
+  for (const n of ['editais', 'credito']) $('t-' + n).setAttribute('aria-selected', n === aba);
+  for (const x of document.querySelectorAll('[data-so]')) x.hidden = x.dataset.so !== aba;
+  $('fonte').innerHTML = '<option value="">Todas as fontes</option>' + [...new Set(D[aba].map(r => r.orgao))].sort().map(o => `<option>${e(o)}</option>`).join('');
+  mostrar();
+}
+
+$('tema').innerHTML = '<option value="">Todos os temas</option>' + TEMAS.map((t, i) => t && i < 8 ? `<option value="${i}">${t}</option>` : '').join('');
+$('f').addEventListener('input', mostrar);
+for (const n of ['editais', 'credito']) $('t-' + n).onclick = () => trocar(n);
+if (FORMULARIO) { $('sugerir').hidden = false; $('sugerir').firstChild.href = FORMULARIO; }
+
+Promise.all([ler('editais.json'), ler('credito.json'), ler('estado.json')]).then(([E, C, S]) => {
+  D.editais = E.filter(r => !r.conferido).map(r => ({...r, sit: situacao(r), busca: sem([r.titulo, r.orgao, r.codigo_edital, r.tema_fonte, r.tipo_fonte].join(' '))}));
+  D.credito = C.map(r => ({...r, temas: r.temas || [], busca: sem([r.nome, r.programa, r.orgao, r.para_que, r.quem_pode, ...(r.temas || []).map(t => TEMAS[t])].join(' '))}));
+  const fontes = Object.entries(S), ultima = fontes.map(([, f]) => f.ultimo_sucesso || '').sort().pop();
+  const velhas = fontes.filter(([, f]) => !f.ultimo_sucesso || dias(f.ultimo_sucesso.slice(0, 10)) < -8).map(([n]) => n.toUpperCase());
+  $('quando').textContent = `Última captura: ${br(ultima)}. Atualiza às segundas e quintas.`;
+  if (velhas.length) $('saude').textContent = `Sem atualização há mais de uma semana: ${velhas.join(', ')}. Confira no site oficial.`;
+  trocar('editais');
+}).catch(() => { $('n').textContent = 'Não consegui carregar os dados. Tente de novo em alguns minutos.'; });
+}
+</script>
+</body>
+</html>

@@ -108,5 +108,6 @@ def converter(item, textos, nomes):
         prazo=prazo,
         prazo_origem=f"PDF {nome}: {trecho}" if prazo else None,
         situacao_fonte=item["situacao"],
+        regiao_nordeste=True,  # área de atuação do banco: Nordeste, norte de MG e do ES
         link_publico=item["link"],
     )

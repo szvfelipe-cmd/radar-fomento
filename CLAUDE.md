@@ -25,7 +25,7 @@ Ordem aprovada pelo usuário em 23/12/2026:
 - [x] 7d. CNPq: captura sem IA
 - [x] 7d-2. Selo de confiança do prazo (pedido do usuário: não ter de checar tudo à mão, gastando poucos tokens)
 - [x] 7e. Banco do Nordeste: editais do Fundeci (sem IA) e 6 linhas do FNE no crédito
-- [ ] 7f. Painel (próximo, ordem pedida pelo usuário). Desenbahia fica para depois (exige liberar o site)
+- [ ] 7f. Painel: pronto em `index.html`. Falta ir para a `main` e o usuário ligar o GitHub Pages. Desenbahia fica para depois (exige liberar o site)
 
 Atualize esta lista ao concluir cada etapa.
 
@@ -75,6 +75,14 @@ Atualize esta lista ao concluir cada etapa.
 - `radar/armazenamento.py`: lê e grava `dados/`.
 - `dados/editais.json` (principal), `editais.csv` (planilha), `textos.json` (texto completo, para a IA), `estado.json` (saúde de cada fonte).
 - Campo vazio (`null`) significa "ainda não sabemos". Editais encerrados publicados há mais de 2 anos não entram.
+
+## Painel (`index.html`)
+- Página única, sem instalação. No GitHub Pages (ramo `main`, pasta raiz), lê os dados de `raw.githubusercontent.com`: os commits do robô não disparam nova publicação do Pages, mas assim os dados chegam ao painel do mesmo jeito.
+- Aberto, encerrado e "fecha em 15 dias" são calculados na hora da visita, no horário de Brasília.
+- Avisa quando uma fonte fica mais de 8 dias sem captura. Esconde os registros com `conferido`.
+- Botão "Sugerir um edital": escondido até preencher `FORMULARIO` com o link do Google Forms.
+- Filtros de tema, tipo de apoio e "indústria" nos editais só entram depois da IA (hoje esses campos estão vazios).
+- Ver no computador: `python -m http.server` e abrir http://localhost:8000
 
 ## O que descobrimos da FINEP
 - Paginar até `lastPage`: são 481 chamadas, mais do que cabe numa página de 250.
