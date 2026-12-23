@@ -22,7 +22,7 @@ Ordem aprovada pelo usuário em 23/12/2026:
 - [x] 7a. FAPESB: captura sem IA (adiantada a pedido do usuário)
 - [x] 7b. Crédito: 22 linhas da FINEP e do BNDES, em categoria separada
 - [x] 7c. SENAI: captura sem IA
-- [ ] 7d. CNPq. Depois, crédito do Banco do Nordeste e da Desenbahia (exige liberar os sites)
+- [ ] 7d. CNPq (investigado em 23/12/2026, conector ainda não escrito). Depois, Banco do Nordeste e, em seguida, o painel (ordem pedida pelo usuário). Desenbahia fica para depois (exige liberar o site)
 
 Atualize esta lista ao concluir cada etapa.
 
@@ -125,6 +125,14 @@ Atualize esta lista ao concluir cada etapa.
 - Habitats de Inovação ficam de fora dos editais.
 - É a mesma verba da FINEP (FNDCT). Em 23/12/2026 a chamada não aparecia na fonte FINEP.
 - Achado extra: a SECTI da Bahia tem editais próprios (https://www.ba.gov.br/secti/editais), como o INOVATEC 001/2026, já com resultados publicados. Candidata a fonte.
+
+## O que descobrimos do CNPq (investigado em 23/12/2026)
+- O site fica em https://www.gov.br/cnpq/pt-br/chamadas. O endereço cnpq.br só redireciona. A API do gov.br (Plone) responde 401: ler o HTML.
+- Três listas: `abertas-para-submissao`, `analise-em-andamento` e `resultados-publicados` (esta paginada com `?b_start:int=20`, com centenas de chamadas antigas). Cada item fica em `#content-core .item`, com título em `h2.headline a` e "Inscrições: dd/mm/aaaa a dd/mm/aaaa". A data pode ter espaço no meio ("21 /12/2026") ou ano com 2 dígitos.
+- **As listas não são completas.** Sete chamadas de 2026 não apareceram nelas (03, 05, 08, 09, 12, 17 e 29; em `resultados-publicados` só lemos as 4 primeiras páginas), inclusive a 29/2026 (RHAE IA, Pesquisador na Empresa), a mais ligada a empresas. Testar também cada número em `todas-as-chamadas/chamadas-2026/chamada-no-NN-2026`.
+- Número que não existe devolve código 200 com o título "Conteúdo Restrito". Pode ser chamada ainda não publicada.
+- Prazo: usar o da página da chamada. As notícias e os PDFs guardam o prazo antigo depois de uma prorrogação (ex.: CT-HIDRO 27/2026, notícia até 15/01 e página até 03/03/2027).
+- Doze abertas em 23/12/2026, todas com prazo futuro. Só a 39/2026 (MAI/DAI Embrapii, até 12/02/2027) exige empresa parceira; quem propõe é o coordenador da Unidade Embrapii. O resto é pesquisa acadêmica ou bolsa.
 
 ## Quem sou eu
 Sou engenheiro químico e trabalho com inovação na indústria. Não sou programador. Explique cada passo como se eu fosse iniciante, e me diga sempre o que eu devo fazer do meu lado (criar conta, colar chave, clicar em algo). Use frases curtas e diretas, em português.
