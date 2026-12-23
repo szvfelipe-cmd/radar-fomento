@@ -3,13 +3,13 @@ import tempfile
 import types
 import unittest
 from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 
 import requests
 from bs4 import BeautifulSoup
 
-from radar import armazenamento, confianca, credito
+from radar import armazenamento, confianca, credito, curadoria, edicao
 from radar.capturar import conferir_quantidade, executar
 from radar.conectores import bnb, cnpq, embrapii, fapesb, finep, senai
 from radar.deduplicar import juntar, marcar_parecidos
@@ -254,6 +254,43 @@ class Confianca(unittest.TestCase):
                 confianca.executar(pasta, fora, {})
             salvo = armazenamento.ler("editais.json", [], pasta)[0]
         self.assertEqual((salvo["confianca"], salvo["confianca_em"]), ("confirmado", "2026-12-20"))
+
+
+class Curadoria(unittest.TestCase):
+    def registro(self, **campos):
+        r = novo_registro(texto="t", orgao="X", id_fonte="1", titulo="Chamada", prazo="2099-01-10",
+                          link_publico="https://x.br")
+        r.pop("_texto")
+        return {**r, "status": "aberto", **campos}
+
+    def test_ler_aplicar_e_completar(self):
+        with tempfile.TemporaryDirectory() as pasta:
+            pasta = Path(pasta)
+            self.assertEqual(curadoria.completar([self.registro()], pasta), 1)
+            arquivo = pasta / "curadoria.csv"
+            texto = arquivo.read_text(encoding="utf-8-sig").replace("Chamada;;;;;", "Chamada;sim;Não;;Resumo;Ótimo")
+            arquivo.write_bytes(texto.encode("cp1252"))  # como o Excel pode salvar
+            self.assertEqual(curadoria.completar([self.registro(), self.registro(id_fonte="2")], pasta), 1)
+            escolhas, problemas = curadoria.ler(pasta)
+            self.assertEqual((len(escolhas), problemas), (2, []))
+            r = self.registro(foco_industria=True)
+            self.assertEqual(curadoria.aplicar([r], escolhas), ["X|2"])
+            self.assertEqual((r["foco_industria"], r["resumo"], r["revisado"]), (False, "Resumo", True))
+            arquivo.write_text(arquivo.read_text(encoding="utf-8-sig").replace(";sim;", ";talvez;"), encoding="utf-8")
+            self.assertEqual(len(curadoria.ler(pasta)[1]), 1)
+
+    def test_edicao(self):
+        hoje = AGORA.date()
+        dia = lambda n: (hoje + timedelta(days=n)).isoformat()
+        rs = [self.registro(id_fonte="a", titulo="Alfa", prazo=dia(10), foco_industria=True),
+              self.registro(id_fonte="b", titulo="Beta", prazo=dia(90)),
+              self.registro(id_fonte="c", titulo="Vencida", prazo=dia(-1), foco_industria=True)]
+        texto = edicao.montar(rs, {"X|b": {"destaque": True, "comentario": "Boa"}}, AGORA)
+        destaques = texto.split("## Destaques")[1].split("## Fecha")[0]
+        self.assertLess(destaques.index("Beta"), destaques.index("Alfa"))
+        self.assertIn("Boa", destaques)
+        self.assertNotIn("Vencida", texto)
+        self.assertNotIn("Beta", texto.split("## Fecha")[1].split("## Bahia")[0])
 
 
 class Bnb(unittest.TestCase):

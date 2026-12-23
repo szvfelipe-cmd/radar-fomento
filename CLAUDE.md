@@ -17,7 +17,7 @@ Ordem aprovada pelo usuário em 23/12/2026:
 - [x] 2. Agendamento no GitHub Actions: testado em 23/12/2026, a FINEP aceita os servidores do GitHub. Aviso de falha por e-mail ligado pelo usuário
 - [x] 3. EMBRAPII: captura sem IA
 - [ ] 4. Classificação com IA (o usuário configura a chave do Gemini no computador dele; não pedir antes disso)
-- [ ] 5. Curadoria em arquivo separado e primeiro rascunho da edição do LinkedIn
+- [x] 5. Curadoria em arquivo separado e gerador do rascunho do LinkedIn (falta o usuário escolher os destaques da primeira edição)
 - [ ] 6. Painel público
 - [x] 7a. FAPESB: captura sem IA (adiantada a pedido do usuário)
 - [x] 7b. Crédito: 22 linhas da FINEP e do BNDES, em categoria separada
@@ -25,12 +25,12 @@ Ordem aprovada pelo usuário em 23/12/2026:
 - [x] 7d. CNPq: captura sem IA
 - [x] 7d-2. Selo de confiança do prazo (pedido do usuário: não ter de checar tudo à mão, gastando poucos tokens)
 - [x] 7e. Banco do Nordeste: editais do Fundeci (sem IA) e 6 linhas do FNE no crédito
-- [ ] 7f. Painel: pronto em `index.html`. Falta ir para a `main` e o usuário ligar o GitHub Pages. Desenbahia fica para depois (exige liberar o site)
+- [ ] 7f. Painel: `index.html` já na `main`. Falta o usuário ligar o GitHub Pages. Desenbahia fica para depois (exige liberar o site)
 
 Atualize esta lista ao concluir cada etapa.
 
 ## Decisões aprovadas (valem mais que a especificação abaixo quando houver conflito)
-1. Curadoria em `dados/curadoria.csv`, que a captura lê mas nunca sobrescreve. **Ainda não implementado**: por enquanto, edições no `editais.csv` se perdem na próxima captura.
+1. Curadoria em `dados/curadoria.csv`, que a captura lê mas nunca sobrescreve. Edições feitas no `editais.csv` se perdem na próxima captura.
 2. O edital é reconhecido primeiro por `id_fonte` (número no site de origem) e só depois pela chave.
 3. O painel calcula "aberto/encerrado" e "fecha em breve" na hora da visita, a partir do prazo.
 4. Zero editais ou queda de mais da metade conta como falha. Uma fonte com erro não para as outras nem apaga dados.
@@ -84,6 +84,13 @@ Atualize esta lista ao concluir cada etapa.
 - Botão "Sugerir um edital": escondido até preencher `FORMULARIO` com o link do Google Forms.
 - Filtros de tema, tipo de apoio e "indústria" nos editais só entram depois da IA (hoje esses campos estão vazios).
 - Ver no computador: `python -m http.server` e abrir http://localhost:8000
+
+## Curadoria e edição do LinkedIn
+- `python -m radar.curadoria`: acrescenta os abertos que faltam em `dados/curadoria.csv`. Rodar à mão, nunca no robô, para não conflitar com o que o usuário edita. O usuário também pode ditar as escolhas na conversa.
+- Só o usuário decide `destaque`. Sugerir, mas não marcar sem o ok.
+- Célula vazia = sem opinião. Para desfazer um "sim", escrever "não": apagar não desfaz.
+- Erro na curadoria não impede a captura, mas ela termina com falha e o GitHub avisa.
+- `python -m radar.edicao`: gera `edicoes/AAAA-MM-DD.md` e não substitui arquivo existente.
 
 ## O que descobrimos da FINEP
 - Paginar até `lastPage`: são 481 chamadas, mais do que cabe numa página de 250.

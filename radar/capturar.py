@@ -6,7 +6,7 @@
 import sys
 import traceback
 
-from . import armazenamento, conectores
+from . import armazenamento, conectores, curadoria
 from .deduplicar import juntar, marcar_parecidos
 from .modelo import CAMPOS, atualizar_status
 from .util import agora
@@ -55,6 +55,13 @@ def executar(nomes, pasta=armazenamento.PASTA, carregar=conectores.carregar):
         if situacao["revisar"]:
             print(*(f"  REVISAR: {motivo}" for motivo in situacao["revisar"]), sep="\n")
             falhas.append(f"{nome} (revisar)")
+
+    # Problema na curadoria avisa, mas não impede de salvar a captura.
+    escolhas, problemas = curadoria.ler(pasta)
+    problemas += [f"id que não existe: {i}" for i in curadoria.aplicar(registros, escolhas)]
+    if problemas:
+        print(*(f"  CURADORIA: {p}" for p in problemas), sep="\n")
+        falhas.append("curadoria (corrigir)")
 
     for r in registros:
         atualizar_status(r, momento)
