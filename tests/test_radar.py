@@ -11,7 +11,7 @@ from bs4 import BeautifulSoup
 
 from radar import armazenamento, confianca, credito
 from radar.capturar import conferir_quantidade, executar
-from radar.conectores import cnpq, embrapii, fapesb, finep, senai
+from radar.conectores import bnb, cnpq, embrapii, fapesb, finep, senai
 from radar.deduplicar import juntar, marcar_parecidos
 from radar.modelo import atualizar_status, novo_registro
 from radar.util import BRASILIA, normalizar_url
@@ -254,6 +254,25 @@ class Confianca(unittest.TestCase):
                 confianca.executar(pasta, fora, {})
             salvo = armazenamento.ler("editais.json", [], pasta)[0]
         self.assertEqual((salvo["confianca"], salvo["confianca_em"]), ("confirmado", "2026-12-20"))
+
+
+class Bnb(unittest.TestCase):
+    QUADRO = ("Publicação do Edital 11/12/2026 Cadastro das entidades e do representante legal, no Sistema "
+              "Convênios Web 11/12/2026 a 05/02/2027 Cadastro e envio dos Projetos no Sistema Convênios Web "
+              "11/12/2026 a 26/02/2027 Divulgação do resultado parcial 12/03/2027")
+
+    def test_lista_e_prazo(self):
+        url = "https://www.bnb.gov.br/e/-/asset_publisher/ABC/content/edital-x/1?_com_INSTANCE_ABC_assetEntryId=77&amp;z=1"
+        item, = bnb.ler_lista(f'<ul><li class="list-group-item"><a href="{url}">Edital Fundeci 01/2026 – Teste</a>'
+                              '<span class="label-item">Inscrições Abertas</span></li></ul>')
+        self.assertEqual((item["id"], item["situacao"], item["ano"]), ("77", "aberta", 2026))
+        r = bnb.converter(item, [("Edital.pdf", self.QUADRO)], ["Edital.pdf"])
+        self.assertEqual((r["prazo"], r["data_publicacao"], r["codigo_edital"]),
+                         ("2027-02-26", "2026-12-11", "01/2026"))
+        selo = confianca.avaliar(r, [("doc", self.QUADRO)], AGORA.date())
+        self.assertEqual([e["data"] for e in selo["etapas_anteriores"]], ["2027-02-05"])
+        with self.assertRaises(RuntimeError):
+            bnb.ler_lista("<html></html>")
 
 
 class Cnpq(unittest.TestCase):

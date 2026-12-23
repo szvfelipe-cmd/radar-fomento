@@ -48,7 +48,7 @@ ENVIO = re.compile(
     r"|propostas?[^;•]{0,40}(encaminhad|enviad|submetid|apresentad|recebid)", re.I)
 ANTERIOR = re.compile(
     r"(prazo|até|término|limite)[^;•]{0,60}(cadastr|carta de intenç|manifestaç(ão|ões) de interesse"
-    r"|credenciamento prévio)", re.I)
+    r"|credenciamento prévio)|cadastro d[aeo]s? (entidade|proponente|instituiç|empresa)", re.I)
 OUTRA_COISA = re.compile(
     r"resultado|recurso|divulga|homolog|impugna|julgamento|lançamento|disponibiliza|publicação"
     r"|contrataç|a partir d|prestaç|esclarecimento|vigência|avaliação|análise d|seleção d|início"
@@ -84,7 +84,10 @@ def ler_datas(texto):
         # Só o pedaço depois do último "outra coisa" descreve esta data.
         cortes = [c.end() for c in OUTRA_COISA.finditer(antes)]
         rotulo = antes[cortes[-1]:] if cortes else antes
-        if not data:
+        # Em "de X a Y", X é só a abertura: não é prazo nem etapa.
+        resto = re.match(r"\s*(?:às \d+h\d*\s*)?(?:a|à|até)\s+", texto[m.end():], re.I)
+        abertura = resto and DATA.match(texto, m.end() + resto.end())
+        if not data or abertura:
             continue
         if ANTERIOR.search(rotulo):
             tipo = "anterior"
@@ -252,7 +255,7 @@ def verificar(r, texto_guardado, sessao, hoje, documentos=documentos):
     """Junta os lugares independentes da origem do prazo e julga."""
     links, resultados = documentos(r, sessao)
     origem = r["prazo_origem"] or ""
-    lugares, vistos = [], set()
+    lugares, vistos, proprio = [], set(), []
     for nome, url in links:
         arquivo = unquote(url.split("?")[0])
         if url in vistos or SEM_PRAZO.search(nome) or len(vistos) >= MAX_DOCUMENTOS:
@@ -262,8 +265,8 @@ def verificar(r, texto_guardado, sessao, hoje, documentos=documentos):
             continue
         vistos.add(url)
         # O PDF de onde o conector tirou o prazo não pode servir de segunda prova.
-        if origem.startswith("PDF") and any(p in origem for p in {nome, arquivo.rsplit("/", 1)[-1]}):
-            continue
+        e_a_origem = origem.startswith("PDF") and any(
+            p and p in origem for p in {re.sub(r" \([^()]*\)$", "", nome), arquivo.rsplit("/", 1)[-1]})
         try:
             resposta = sessao.get(url, timeout=40)
             resposta.raise_for_status()
@@ -272,14 +275,19 @@ def verificar(r, texto_guardado, sessao, hoje, documentos=documentos):
             print(f"  não li {nome[:60]}: {type(erro).__name__}")
             continue
         if texto:
-            lugares.append((f'o documento "{nome}"', texto))
+            (proprio if e_a_origem else lugares).append((f'o documento "{nome}"', texto))
     if origem.startswith(("API", "PDF")):  # nesses casos a página é outro lugar
-        lugares.append(("o texto da página", texto_guardado))
+        # Só o PDF tem texto? Então o texto guardado é o próprio PDF, não a página.
+        if r["orgao"] != "BNB":
+            lugares.append(("o texto da página", texto_guardado))
+    else:
+        proprio.append(("a página", texto_guardado))
     selo = avaliar(r, lugares, hoje, resultados)
-    if not origem.startswith(("API", "PDF")):  # a página não prova a si mesma, mas traz a hora
-        da_pagina = avaliar(r, [("a página", texto_guardado)], hoje)
+    # A origem não prova a si mesma, mas pode trazer a hora e as etapas.
+    if proprio:
+        extra = avaliar(r, proprio, hoje)
         for campo in ("hora_limite", "etapas_anteriores", "alerta"):
-            selo[campo] = selo[campo] or da_pagina[campo]
+            selo[campo] = selo[campo] or extra[campo]
     return selo
 
 

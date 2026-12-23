@@ -24,7 +24,8 @@ Ordem aprovada pelo usuário em 23/12/2026:
 - [x] 7c. SENAI: captura sem IA
 - [x] 7d. CNPq: captura sem IA
 - [x] 7d-2. Selo de confiança do prazo (pedido do usuário: não ter de checar tudo à mão, gastando poucos tokens)
-- [ ] 7e. Banco do Nordeste e, em seguida, o painel (ordem pedida pelo usuário). Desenbahia fica para depois (exige liberar o site)
+- [x] 7e. Banco do Nordeste: editais do Fundeci (sem IA) e 6 linhas do FNE no crédito
+- [ ] 7f. Painel (próximo, ordem pedida pelo usuário). Desenbahia fica para depois (exige liberar o site)
 
 Atualize esta lista ao concluir cada etapa.
 
@@ -150,6 +151,15 @@ Atualize esta lista ao concluir cada etapa.
 - A hora-limite só está no PDF; quem a lê é o selo de confiança. Quase sempre é 23h59, mas a CT-HIDRO 27/2026 fecha às 18h30.
 - Prazo: usar o da página da chamada. As notícias e os PDFs guardam o prazo antigo depois de uma prorrogação (ex.: CT-HIDRO 27/2026, notícia até 15/01 e página até 03/03/2027).
 - Doze abertas em 23/12/2026, todas com prazo futuro. Só a 39/2026 (MAI/DAI Embrapii, até 12/02/2027) exige empresa parceira; quem propõe é o coordenador da Unidade Embrapii. O resto é pesquisa acadêmica ou bolsa.
+
+## O que descobrimos do Banco do Nordeste (investigado em 23/12/2026; conector em `radar/conectores/bnb.py`)
+- Editais: https://www.bnb.gov.br/fundeci/editais, página HTML única com 15 editais e a etiqueta "Inscrições Abertas", "Inscrições Encerradas" ou "Concluído".
+- A página do edital só abre os arquivos com `assetEntryId` no endereço. Sem ele, abre vazia, com código 200.
+- O prazo só existe no quadro de prazos do PDF. Por isso o selo fica em "uma fonte só".
+- Há uma etapa antes: cadastro das entidades no Sistema Convênios Web (01/2026: cadastro até 05/02/2027, projetos até 26/02/2027).
+- O Fundeci 01/2026 é para instituições sem fins lucrativos, não para empresas. Já houve editais de subvenção a empresas (último em 2021).
+- Entram os editais do ano atual e do anterior.
+- Linhas do FNE: páginas `bnb.gov.br/fne-...`, conferidas pelas provas do crédito. O FNE Industrial cita pesquisa mineral.
 
 ## Quem sou eu
 Sou engenheiro químico e trabalho com inovação na indústria. Não sou programador. Explique cada passo como se eu fosse iniciante, e me diga sempre o que eu devo fazer do meu lado (criar conta, colar chave, clicar em algo). Use frases curtas e diretas, em português.
