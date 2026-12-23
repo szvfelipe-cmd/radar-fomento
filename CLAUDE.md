@@ -66,6 +66,18 @@ Atualize esta lista ao concluir cada etapa.
 - As chamadas de 2016 a 2022 foram todas republicadas no site em 10/2024: não usar essa data como publicação real. Muitas têm "RESULTADO FINAL" no título.
 - Dois tipos: credenciamento (público ICT) e projetos com empresas, como as "Chamadas Internas" Petrobras e GIZ, em que a Unidade Embrapii submete junto com empresas.
 
+## O que descobrimos da FAPESB (investigado em 23/12/2026; conector ainda não escrito)
+- O site mudou para https://www.ba.gov.br/fapesb (o endereço antigo redireciona). O ambiente da nuvem precisa liberar `www.ba.gov.br`.
+- Lista: API https://www.ba.gov.br/fapesb/jsonapi/node/edital (`page[limit]=50`, `page[offset]`). São 571 editais públicos. O `count` (635) inclui não publicados, que a API não entrega: não usar como total esperado.
+- **Não usar a lista paginada do site** (/fapesb/editais): ela repete itens entre páginas e esconde outros (571 linhas, 483 endereços diferentes).
+- A API não traz o título. Pegar em `/fapesb/node/{nid}`: o redirecionamento dá o link público (trocar http por https) e o título está em `h1.field--name-title`.
+- **`end_date` NÃO é o prazo de inscrição.** É o fim de todo o processo (ex.: nid 19660, propostas até 05/04/2024 e end_date 06/09/2024). Só 35 dos 571 têm esse campo.
+- `edital_status` "Abertos" não é confiável: dos 7 "Abertos", só 2 recebem propostas (nid 23050 e 23607). Quatro têm resultados publicados e um (23110) venceu em 03/09/2026.
+- Prazo: ler no texto da página (`body`). Quando não está lá, está no PDF do edital, e as erratas mudam a data (já houve edital com 12 erratas). Na errata vale a data depois de "Leia-se", nunca a de "Onde se lê".
+- Pode haver dois prazos: preencher o formulário e, dias depois, enviar os documentos. Vale o primeiro.
+- Resultado publicado na página é sinal de que as inscrições acabaram.
+- Perfil: muita bolsa e apoio acadêmico. Editais para empresas existem (Centelha, subvenção), mas são minoria.
+
 ## Quem sou eu
 Sou engenheiro químico e trabalho com inovação na indústria. Não sou programador. Explique cada passo como se eu fosse iniciante, e me diga sempre o que eu devo fazer do meu lado (criar conta, colar chave, clicar em algo). Use frases curtas e diretas, em português.
 
