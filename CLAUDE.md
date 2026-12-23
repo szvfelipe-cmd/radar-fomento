@@ -109,7 +109,7 @@ Atualize esta lista ao concluir cada etapa.
 
 ## O que descobrimos do SENAI (investigado em 23/12/2026; conector em `radar/conectores/senai.py`)
 - Tudo fica na "Plataforma Inovação para a Indústria": https://www.portaldaindustria.com.br/canais/plataforma-inovacao-para-industria/ (cerca de 25 categorias, uma página cada, em `categoria/{nome}/`). Não achamos API. O `robots.txt` permite essas páginas.
-- **O portal trava com acessos simultâneos.** Uma página por vez, com pausa, e tentar de novo se der timeout.
+- **O portal é instável:** em 23/12/2026 ele caiu em ondas de vários minutos (travava ou devolvia 502, até no `robots.txt`), visto do GitHub e da nuvem. Não parece bloqueio: as mesmas páginas abriam em 1 a 5 segundos entre uma onda e outra. O conector lê uma página por vez, com até 6 tentativas e pausas crescentes, e limite total de 14 minutos. Não insistir depressa.
 - Há dois formatos de chamada:
   1. Cartões nas páginas: `#chamadas-aberta .card-chamada` e `#chamadas-encerradas .card-chamada`, com lançamento, inscrições (início e fim), título e link. Cerca de 95 cartões, quase todos antigos.
   2. Categorias só com cronograma no Regulamento Geral (PDF): Smart Factory, MOVER, Saúde Conectada. A data está no PDF, às vezes também na página.

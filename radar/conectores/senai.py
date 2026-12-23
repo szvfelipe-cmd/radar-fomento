@@ -16,11 +16,12 @@ import time
 from pathlib import Path
 from urllib.parse import urljoin
 
+import requests
 from bs4 import BeautifulSoup
 from pypdf import PdfReader
 
 from ..modelo import novo_registro
-from ..util import agora, gerar_hash, limpar_espacos, normalizar, sessao_http
+from ..util import agora, gerar_hash, limpar_espacos, normalizar
 from .embrapii import ultima_data
 
 ORGAO = "SENAI"
@@ -29,17 +30,16 @@ LISTA = Path(__file__).parent.parent / "senai_regulamento.json"
 # Oferta permanente de parceria, uma por unidade do SENAI. Não é edital.
 FORA = {"habitats-de-inovacao"}
 REVISAR = []
+# O portal cai em ondas de alguns minutos (trava ou devolve erro 502). Insistir
+# depressa não resolve e sobrecarrega o site: as pausas aumentam a cada falha.
+PAUSAS = (1.5, 5, 15, 45, 90, 120)  # segundos antes de cada tentativa
+LIMITE = 14 * 60  # segundos
+CABECALHO = {"User-Agent": "RadarDeFomento/1.0"}
 
 
 def capturar():
     REVISAR.clear()
-    sessao = sessao_http()
-
-    def baixar(url):
-        resposta = sessao.get(url, timeout=(10, 30))
-        resposta.raise_for_status()
-        time.sleep(1)
-        return resposta.content
+    baixar = criar_baixador()
 
     lista = json.loads(LISTA.read_text(encoding="utf-8"))
     inicio = baixar(BASE).decode("utf-8", "replace")
@@ -68,6 +68,27 @@ def capturar():
         r = da_chamada(chamada, pagina, pdfs.get(url, ""), hoje)
         registros[r["id_fonte"]] = r
     return list(registros.values())
+
+
+def criar_baixador(get=None, dormir=time.sleep, relogio=time.monotonic):
+    """Insiste nas páginas, com um limite de tempo para a captura inteira."""
+    get = get or requests.Session().get
+    inicio = relogio()
+
+    def baixar(url):
+        for pausa in PAUSAS:
+            if relogio() - inicio > LIMITE:
+                raise RuntimeError("SENAI: o portal está lento demais, captura interrompida")
+            dormir(pausa)
+            try:
+                resposta = get(url, timeout=(10, 20), headers=CABECALHO)
+                resposta.raise_for_status()
+                return resposta.content
+            except requests.RequestException as erro:
+                ultimo = erro
+        raise RuntimeError(f"SENAI: sem resposta após {len(PAUSAS)} tentativas: {url}") from ultimo
+
+    return baixar
 
 
 def endereco(categoria):

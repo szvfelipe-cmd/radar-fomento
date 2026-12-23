@@ -5,6 +5,8 @@ import unittest
 from datetime import datetime
 from pathlib import Path
 
+import requests
+
 from radar import armazenamento, credito
 from radar.capturar import conferir_quantidade, executar
 from radar.conectores import embrapii, fapesb, finep, senai
@@ -208,6 +210,25 @@ class Senai(unittest.TestCase):
         self.assertEqual((so_inicio["prazo"], so_inicio["status"]), (None, "a confirmar"))
         self.assertEqual(self.cartao("Permanente")["status"], "a confirmar")
         self.assertEqual(self.cartao("Fluxo Contínuo", "encerradas")["status"], "encerrado")
+
+    def test_insiste_quando_o_portal_trava(self):
+        ok = types.SimpleNamespace(content=b"ok", raise_for_status=lambda: None)
+        respostas = [requests.Timeout(), requests.Timeout(), ok]
+        pausas = []
+
+        def get(url, **_):
+            r = respostas.pop(0)
+            if isinstance(r, Exception):
+                raise r
+            return r
+        self.assertEqual(senai.criar_baixador(get, dormir=pausas.append)("u"), b"ok")
+        respostas = [requests.Timeout()] * 99
+        with self.assertRaises(RuntimeError):
+            senai.criar_baixador(get, dormir=pausas.append)("u")
+        self.assertEqual(len(respostas), 99 - len(senai.PAUSAS))
+        horas = iter([0, senai.LIMITE + 1])
+        with self.assertRaisesRegex(RuntimeError, "lento"):
+            senai.criar_baixador(get, dormir=pausas.append, relogio=lambda: next(horas))("u")
 
     def test_link_de_prorrogacao_avisa(self):
         r = self.cartao("01/09/2026 a 01/10/2026", link="https://x.br/edital_de_prorrogacao.pdf")
