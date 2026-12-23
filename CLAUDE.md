@@ -105,6 +105,21 @@ Atualize esta lista ao concluir cada etapa.
 - Chamada Rio Doce Participativo: prazo prorrogado para 29/01/2027. Tema social/territorial, fora do foco industrial.
 - Notícias em https://agenciadenoticias.bndes.gov.br/ (sem RSS no endereço testado) podem servir de alerta para chamadas novas.
 
+## O que descobrimos do SENAI (investigado em 23/12/2026; conector ainda não escrito)
+- Tudo fica na "Plataforma Inovação para a Indústria": https://www.portaldaindustria.com.br/canais/plataforma-inovacao-para-industria/ (cerca de 25 categorias, uma página cada, em `categoria/{nome}/`). Não achamos API. O `robots.txt` permite essas páginas.
+- **O portal trava com acessos simultâneos.** Uma página por vez, com pausa, e tentar de novo se der timeout.
+- Há dois formatos de chamada:
+  1. Cartões nas páginas: `#chamadas-aberta .card-chamada` e `#chamadas-encerradas .card-chamada`, com lançamento, inscrições (início e fim), título e link. Cerca de 95 cartões, quase todos antigos.
+  2. Categorias só com cronograma no Regulamento Geral (PDF): Smart Factory, MOVER, Saúde Conectada. A data está no PDF, às vezes também na página.
+- **A aba "Chamadas abertas" não é confiável.** Fora dos Habitats, as 7 "abertas" não têm prazo futuro (6 vencidas e 1 sem data).
+- "Permanente" e "Indeterminado" aparecem nos Habitats (17 cartões, um por unidade). São oferta de parceria, não edital com dinheiro. Bahia: http://www.cimatecstartups.com.br
+- O Regulamento Geral muda no meio do ano e o endereço do PDF muda junto. Pegar sempre o link "Acesse o Regulamento Geral" da página. A errata pode adiar prazos (Autopeças foi de 23/10 para 27/11/2026).
+- Página e regulamento podem divergir em dias (Smart Factory FINEP, 2º período: 23/11 na página, 20/11 no PDF).
+- **"Enquanto houver recursos" exige ler o PDF de resultado**, que traz o saldo. MOVER Aliança Startups: saldo zero em 20/08/2026. MOVER Hands-on: tudo usado. MOVER Aliança Industrial: sobraram R$ 554.955,40 em 20/08/2026.
+- Aberta em 23/12/2026: **Smart Factory FINEP/2026**, 3º período até 22/01/2027 às 18h, e 4º até 26/02/2027 se sobrar recurso. Saldo após o 2º período: R$ 38.013.272,53 menos R$ 21.409.961,76 = R$ 16,6 milhões. Projeto de até R$ 800 mil, com até 70% financiado. Quem propõe é a empresa que fornece a solução 4.0, em aliança; a solução é testada em MPMEs industriais.
+- É a mesma verba da FINEP (FNDCT): conferir se a chamada também aparece na fonte FINEP.
+- Achado extra: a SECTI da Bahia tem editais próprios (https://www.ba.gov.br/secti/editais), como o INOVATEC 001/2026, já com resultados publicados. Candidata a fonte.
+
 ## Quem sou eu
 Sou engenheiro químico e trabalho com inovação na indústria. Não sou programador. Explique cada passo como se eu fosse iniciante, e me diga sempre o que eu devo fazer do meu lado (criar conta, colar chave, clicar em algo). Use frases curtas e diretas, em português.
 
