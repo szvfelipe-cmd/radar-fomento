@@ -1,0 +1,137 @@
+{
+ "regulamentos": {
+  "alianca-educacional": "plataforma_inovacao_2025_24042025_-_atualizacao_10042026.pdf",
+  "alianca-industrial": "plataforma_inovacao_2025_24042025_-_atualizacao_10042026.pdf",
+  "categoria-chamada-tecnica-sesi-senai-evolucao-da-e": "plataforma_inovacao_2026_30032026_-_atualizacao_03112026.pdf",
+  "ecossistemas-de-inovacao-em-saude-hubs-regionais-s": "plataforma_inovacao_2025_24042025_-_atualizacao_10042026.pdf",
+  "mover-nacionalizacao-autopecas": "plataforma_inovacao_2026_30032026_-_atualizacao_03112026.pdf",
+  "rota-2030-alianca-industrial": "plataforma_inovacao_2026_30032026_-_atualizacao_03112026.pdf",
+  "rota-2030-alianca-startups-pequenas-medias": "plataforma_inovacao_2026_30032026_-_atualizacao_03112026.pdf",
+  "rota-2030-hands-aprendendo-fazendo": "plataforma_inovacao_2026_30032026_-_atualizacao_03112026.pdf",
+  "rota-2030-projetos-estruturantes-fundep-e-senai": "plataforma_inovacao_2024_04062024_-_atualizacao_04112026.pdf",
+  "rota-2030-projetos-estruturantesindustrial-copia": "plataforma_inovacao_2025_24042025_-_atualizacao_10042026.pdf",
+  "smart-factory-bndes-senai": "plataforma_inovacao_2026_30032026_-_atualizacao_03112026.pdf",
+  "smart-factory-finep-senai": "plataforma_inovacao_2026_30032026_-_atualizacao_03112026.pdf",
+  "smart-factory": "plataforma_inovacao_2025_24042025_-_atualizacao_10042026.pdf"
+ },
+ "chamadas": [
+  {
+   "id": "smart-factory-finep-2026",
+   "categoria": "smart-factory-finep-senai",
+   "titulo": "Chamada B+P Smart Factory – FINEP/2026",
+   "data_publicacao": "2026-09-30",
+   "prazo": "2027-01-22",
+   "prazo_hora": "18:00",
+   "prazo_origem": "Página da categoria: 3º período de submissão, até 22/01/27 (18:00)",
+   "situacao_fonte": null,
+   "publico": [
+    "empresa",
+    "startup"
+   ],
+   "valor": "Projeto de até R$ 800.000,00, com até 70% financiado",
+   "resultado": "resultado_chamada_bp_smart_factory_finep26_-_2p.pdf",
+   "avisos": [
+    "Depende de saldo. Após o 2º período (04/12/2026) restavam cerca de R$ 16,6 milhões: R$ 38.013.272,53 menos R$ 21.409.961,76."
+   ],
+   "depois": {
+    "ate": "2027-02-26",
+    "aviso": "O 4º período vai até 26/02/2027 às 18h, mas só acontece se sobrar recurso."
+   },
+   "provas": [
+    "Submissão de propostas – de 23/11/26 (18:01 – UTC 3) a 22/01/27 (18:00 – UTC 3)",
+    "Submissão de propostas – de 22/01/27 (18:01 – UTC 3) a 26/02/27 (18:00 – UTC 3)",
+    "O valor total do projeto pode ser de até R$ 800.000,00",
+    "até 70% (setenta por cento) do valor total do projeto poderá ser financiado",
+    "Startup de Base Tecnológica"
+   ]
+  },
+  {
+   "id": "smart-factory-bndes-2026",
+   "categoria": "smart-factory-bndes-senai",
+   "titulo": "Chamada B+P Smart Factory – BNDES/2026",
+   "data_publicacao": "2026-03-30",
+   "prazo": "2026-04-17",
+   "prazo_hora": "18:00",
+   "prazo_origem": "Regulamento Geral 2026: submissão de 30/03 a 17/04, até 18:00",
+   "situacao_fonte": null,
+   "publico": [
+    "empresa",
+    "startup"
+   ],
+   "provas": [
+    "Submissão de propostas – de 30/03 a 17/04 (encerrando as 18:00"
+   ]
+  },
+  {
+   "id": "mover-autopecas-2026",
+   "categoria": "mover-nacionalizacao-autopecas",
+   "titulo": "MOVER – Nacionalização de Autopeças 2026",
+   "data_publicacao": "2026-09-09",
+   "prazo": "2026-11-27",
+   "prazo_hora": "18:00",
+   "prazo_origem": "Regulamento Geral 2026, com errata de 20/10/2026: até 27/11/2026 às 18h",
+   "situacao_fonte": null,
+   "provas": [
+    "serão encerradas no dia 27/11/2026 às 18 horas"
+   ]
+  },
+  {
+   "id": "mover-alianca-industrial-2026",
+   "categoria": "rota-2030-alianca-industrial",
+   "titulo": "MOVER – Aliança Industrial 2026",
+   "data_publicacao": "2026-07-01",
+   "prazo": null,
+   "prazo_hora": null,
+   "prazo_origem": null,
+   "situacao_fonte": null,
+   "resultado": "resultado_final_-_mover_-_alianca_industrial__2026.pdf",
+   "avisos": [
+    "Inscrições enquanto houver recursos. Em 20/08/2026 o saldo era de R$ 554.955,40."
+   ],
+   "provas": [
+    "As inscrições estarão abertas a partir do dia 30/07/2026 às 15 horas, enquanto houver recursos disponíveis"
+   ]
+  },
+  {
+   "id": "mover-startups-2026",
+   "categoria": "rota-2030-alianca-startups-pequenas-medias",
+   "titulo": "MOVER – Aliança de Startups, Pequenas e/ou Médias Empresas 2026",
+   "data_publicacao": "2026-07-01",
+   "prazo": null,
+   "prazo_hora": null,
+   "prazo_origem": "Resultado final de 20/08/2026: saldo disponível R$ 0,00",
+   "situacao_fonte": "encerrada",
+   "resultado": "resultado_final_-_mover_-_alianca_startup_2026.pdf",
+   "provas": [
+    "As inscrições estarão disponíveis a partir do dia 30/07/2026 às 15 horas, enquanto houver recursos disponíveis"
+   ]
+  },
+  {
+   "id": "mover-hands-on-2026",
+   "categoria": "rota-2030-hands-aprendendo-fazendo",
+   "titulo": "MOVER – Hands-on Produtividade, 9ª chamada (2026)",
+   "data_publicacao": "2026-07-01",
+   "prazo": null,
+   "prazo_hora": null,
+   "prazo_origem": "Resultado de 23/11/2026: os R$ 14.400.000,00 da chamada foram usados",
+   "situacao_fonte": "encerrada",
+   "resultado": "5o_resultado_hands-on_19112026.pdf",
+   "provas": [
+    "ficará aberta até que o limite de recursos disponíveis seja alcançado"
+   ]
+  },
+  {
+   "id": "estacao-sesi-2026",
+   "categoria": "categoria-chamada-tecnica-sesi-senai-evolucao-da-e",
+   "titulo": "Chamada Técnica SESI SENAI – Evolução da Estação SESI Saúde Conectada",
+   "data_publicacao": "2026-05-21",
+   "prazo": "2026-07-03",
+   "prazo_hora": null,
+   "prazo_origem": "Regulamento Geral 2026: inscrição de 21/05/2026 a 03/07/2026",
+   "situacao_fonte": null,
+   "provas": [
+    "Inscrição na Plataforma Inovação para Indústria 21/05/2026 03/07/2026"
+   ]
+  }
+ ]
+}

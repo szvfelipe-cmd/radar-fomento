@@ -21,7 +21,8 @@ Ordem aprovada pelo usuário em 23/12/2026:
 - [ ] 6. Painel público
 - [x] 7a. FAPESB: captura sem IA (adiantada a pedido do usuário)
 - [x] 7b. Crédito: 22 linhas da FINEP e do BNDES, em categoria separada
-- [ ] 7c. SENAI e CNPq, uma por vez. Depois, crédito do Banco do Nordeste e da Desenbahia (exige liberar os sites)
+- [x] 7c. SENAI: captura sem IA
+- [ ] 7d. CNPq. Depois, crédito do Banco do Nordeste e da Desenbahia (exige liberar os sites)
 
 Atualize esta lista ao concluir cada etapa.
 
@@ -54,6 +55,7 @@ Atualize esta lista ao concluir cada etapa.
 
 ## Organização do código
 - `radar/conectores/`: um arquivo por fonte, com `ORGAO` e `capturar()`. É encontrado automaticamente.
+- Um conector pode ter uma lista `REVISAR`: motivos para uma pessoa olhar. A captura salva os dados e avisa por e-mail.
 - `radar/modelo.py`: campos do registro e regra de status.
 - `radar/deduplicar.py`: junta o novo com o guardado.
 - `radar/armazenamento.py`: lê e grava `dados/`.
@@ -105,7 +107,7 @@ Atualize esta lista ao concluir cada etapa.
 - Chamada Rio Doce Participativo: prazo prorrogado para 29/01/2027. Tema social/territorial, fora do foco industrial.
 - Notícias em https://agenciadenoticias.bndes.gov.br/ (sem RSS no endereço testado) podem servir de alerta para chamadas novas.
 
-## O que descobrimos do SENAI (investigado em 23/12/2026; conector ainda não escrito)
+## O que descobrimos do SENAI (investigado em 23/12/2026; conector em `radar/conectores/senai.py`)
 - Tudo fica na "Plataforma Inovação para a Indústria": https://www.portaldaindustria.com.br/canais/plataforma-inovacao-para-industria/ (cerca de 25 categorias, uma página cada, em `categoria/{nome}/`). Não achamos API. O `robots.txt` permite essas páginas.
 - **O portal trava com acessos simultâneos.** Uma página por vez, com pausa, e tentar de novo se der timeout.
 - Há dois formatos de chamada:
@@ -117,7 +119,11 @@ Atualize esta lista ao concluir cada etapa.
 - Página e regulamento podem divergir em dias (Smart Factory FINEP, 2º período: 23/11 na página, 20/11 no PDF).
 - **"Enquanto houver recursos" exige ler o PDF de resultado**, que traz o saldo. MOVER Aliança Startups: saldo zero em 20/08/2026. MOVER Hands-on: tudo usado. MOVER Aliança Industrial: sobraram R$ 554.955,40 em 20/08/2026.
 - Aberta em 23/12/2026: **Smart Factory FINEP/2026**, 3º período até 22/01/2027 às 18h, e 4º até 26/02/2027 se sobrar recurso. Saldo após o 2º período: R$ 38.013.272,53 menos R$ 21.409.961,76 = R$ 16,6 milhões. Projeto de até R$ 800 mil, com até 70% financiado. Quem propõe é a empresa que fornece a solução 4.0, em aliança; a solução é testada em MPMEs industriais.
-- É a mesma verba da FINEP (FNDCT): conferir se a chamada também aparece na fonte FINEP.
+- As categorias sem cartões ficam em `radar/senai_regulamento.json`, mantido à mão: chamadas da edição 2026 com `provas` e, para todas, o nome do regulamento atual. `resultado` é o último PDF de resultado já lido.
+- **Revisão:** regulamento novo, resultado novo, categoria nova ou prova que sumiu vão para `REVISAR`. Os dados são salvos, mas a captura termina com falha e o GitHub manda e-mail até a lista ser atualizada. Esperado em 05/02/2027 (resultado do 3º período da Smart Factory FINEP).
+- Edições de 2025 e anteriores das categorias sem cartões não entraram (já encerradas). Aliança Industrial (qualquer setor): encerrada em 20/05/2025 com saldo de R$ 3.595,00; ver se reabre em 2027.
+- Habitats de Inovação ficam de fora dos editais.
+- É a mesma verba da FINEP (FNDCT). Em 23/12/2026 a chamada não aparecia na fonte FINEP.
 - Achado extra: a SECTI da Bahia tem editais próprios (https://www.ba.gov.br/secti/editais), como o INOVATEC 001/2026, já com resultados publicados. Candidata a fonte.
 
 ## Quem sou eu

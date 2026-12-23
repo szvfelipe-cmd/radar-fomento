@@ -21,7 +21,7 @@ def conferir_quantidade(quantidade, anterior):
 
 
 def executar(nomes, pasta=armazenamento.PASTA, carregar=conectores.carregar):
-    """Devolve a lista de fontes que falharam."""
+    """Devolve a lista de fontes que falharam ou que pedem revisão."""
     pasta.mkdir(parents=True, exist_ok=True)
     registros = [{**CAMPOS, **r} for r in armazenamento.ler("editais.json", [], pasta)]
     textos = armazenamento.ler("textos.json", {}, pasta)
@@ -33,7 +33,8 @@ def executar(nomes, pasta=armazenamento.PASTA, carregar=conectores.carregar):
         situacao = estado.setdefault(nome, {"total_na_fonte": None, "ultimo_sucesso": None})
         situacao["ultima_tentativa"] = momento.isoformat(timespec="minutes")
         try:
-            capturados = carregar(nome).capturar()
+            conector = carregar(nome)
+            capturados = conector.capturar()
             conferir_quantidade(len(capturados), situacao["total_na_fonte"])
         except Exception as erro:  # uma fonte com erro não pode parar as outras
             traceback.print_exc()
@@ -49,6 +50,11 @@ def executar(nomes, pasta=armazenamento.PASTA, carregar=conectores.carregar):
             erro=None,
         )
         print(f"{nome}: {len(capturados)} na fonte, {contagem}")
+        # Os dados foram salvos, mas algo no site pede a revisão de uma pessoa.
+        situacao["revisar"] = list(getattr(conector, "REVISAR", []))
+        if situacao["revisar"]:
+            print(*(f"  REVISAR: {motivo}" for motivo in situacao["revisar"]), sep="\n")
+            falhas.append(f"{nome} (revisar)")
 
     for r in registros:
         atualizar_status(r, momento)

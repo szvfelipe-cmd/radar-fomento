@@ -16,5 +16,12 @@
   "ultimo_sucesso": "2026-12-23T16:12-03:00",
   "ultima_tentativa": "2026-12-23T16:12-03:00",
   "erro": null
+ },
+ "senai": {
+  "total_na_fonte": 81,
+  "ultimo_sucesso": "2026-12-23T16:37-03:00",
+  "ultima_tentativa": "2026-12-23T16:37-03:00",
+  "erro": null,
+  "revisar": []
  }
 }

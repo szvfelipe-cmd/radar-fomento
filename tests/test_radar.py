@@ -7,7 +7,7 @@ from pathlib import Path
 
 from radar import armazenamento, credito
 from radar.capturar import conferir_quantidade, executar
-from radar.conectores import embrapii, fapesb, finep
+from radar.conectores import embrapii, fapesb, finep, senai
 from radar.deduplicar import juntar, marcar_parecidos
 from radar.modelo import atualizar_status, novo_registro
 from radar.util import BRASILIA, normalizar_url
@@ -188,6 +188,66 @@ class Fapesb(unittest.TestCase):
                          "2025-05-20")
 
 
+class Senai(unittest.TestCase):
+    CARTAO = """<h1>Chamada Regional</h1><div class="categoria-card"></div>
+      <div id="chamadas-{aba}"><div class="card-chamada">
+      <div class="card-header"><p>Lançamento: 28/11/2025</p><p>Inscrições: {datas}</p></div>
+      <div class="card-body"><strong>Chamada X</strong></div>
+      <div class="card-footer"><a href="{link}">Edital</a></div></div></div>"""
+
+    def cartao(self, datas, aba="aberta", link="https://x.br/e.pdf"):
+        html = self.CARTAO.format(datas=datas, aba=aba, link=link)
+        [r] = senai.ler_cartoes("regional", senai.ler_pagina("regional", html))
+        atualizar_status(r, datetime(2026, 12, 23, 12, tzinfo=BRASILIA))
+        return r
+
+    def test_cartoes(self):
+        self.assertEqual(self.cartao("28/11/2025 a 16/01/2026")["status"], "encerrado")
+        self.assertEqual(self.cartao("28/11/2026 a 16/01/2027")["status"], "aberto")
+        so_inicio = self.cartao("28/11/2025 a")
+        self.assertEqual((so_inicio["prazo"], so_inicio["status"]), (None, "a confirmar"))
+        self.assertEqual(self.cartao("Permanente")["status"], "a confirmar")
+        self.assertEqual(self.cartao("Fluxo Contínuo", "encerradas")["status"], "encerrado")
+
+    def test_link_de_prorrogacao_avisa(self):
+        r = self.cartao("01/09/2026 a 01/10/2026", link="https://x.br/edital_de_prorrogacao.pdf")
+        self.assertIn("prorrogação", r["conferir"])
+
+    def chamada(self, hoje, regulamento="Submissão a té 22/01/27", resultado="resultado_2.pdf"):
+        senai.REVISAR.clear()
+        [c] = [c for c in json.loads(senai.LISTA.read_text(encoding="utf-8"))["chamadas"]
+               if c["id"] == "smart-factory-finep-2026"]
+        c = {**c, "provas": ["Submissão até 22/01/27"], "resultado": "resultado_2.pdf"}
+        pagina = senai.ler_pagina("x", f"""<h1>Smart</h1><div class="categoria-card"></div>
+            <a href="/media/filer_public/{resultado}">Baixar</a>""")
+        r = senai.da_chamada(c, pagina, regulamento, hoje)
+        atualizar_status(r, datetime.fromisoformat(f"{hoje}T12:00-03:00"))
+        return r
+
+    def test_rodada_seguinte_e_condicional(self):
+        self.assertEqual(self.chamada("2026-12-23")["status"], "aberto")
+        self.assertEqual(self.chamada("2027-01-25")["status"], "a confirmar")
+        self.assertEqual(self.chamada("2027-03-01")["status"], "encerrado")
+
+    def test_mudanca_no_site_pede_revisao(self):
+        self.chamada("2026-12-23")
+        self.assertEqual(senai.REVISAR, [])
+        self.chamada("2026-12-23", regulamento="Submissão até 29/01/27")
+        self.assertEqual(len(senai.REVISAR), 1)
+        self.chamada("2026-12-23", resultado="resultado_3.pdf")
+        self.assertEqual(len(senai.REVISAR), 1)
+
+    def test_regulamento_ou_categoria_nova(self):
+        senai.REVISAR.clear()
+        pagina = senai.ler_pagina("x", """<h1>X</h1><div class="categoria-card"></div>
+            <a href="/r_2027.pdf">Acesse o Regulamento Geral 2027</a>""")
+        senai.conferir_regulamento("x", pagina, {"x": "r_2027.pdf"})
+        self.assertEqual(senai.REVISAR, [])
+        senai.conferir_regulamento("x", pagina, {"x": "r_2026.pdf"})
+        senai.conferir_regulamento("nova", pagina, {})
+        self.assertEqual(len(senai.REVISAR), 2)
+
+
 class Credito(unittest.TestCase):
     LINHA = {"id": "x", "titulo_pagina": "Fundo Clima", "provas": ["R$ 20 milhões"],
              "alerta": "Até o fim do ano", "alerta_ate": "2026-12-31"}
@@ -252,6 +312,12 @@ class Falhas(unittest.TestCase):
             self.assertEqual(len(armazenamento.ler("editais.json", [], Path(d))), 2)
             estado = armazenamento.ler("estado.json", {}, Path(d))
             self.assertIn("fora do ar", estado["ruim"]["erro"])
+
+    def test_revisao_salva_os_dados_e_avisa(self):
+        fonte = types.SimpleNamespace(capturar=lambda: [reg()], REVISAR=["Regulamento novo"])
+        with tempfile.TemporaryDirectory() as d:
+            self.assertEqual(executar(["x"], Path(d), lambda n: fonte), ["x (revisar)"])
+            self.assertEqual(len(armazenamento.ler("editais.json", [], Path(d))), 1)
 
 
 if __name__ == "__main__":
