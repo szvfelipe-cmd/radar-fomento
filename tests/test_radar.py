@@ -6,7 +6,7 @@ from pathlib import Path
 
 from radar import armazenamento
 from radar.capturar import conferir_quantidade, executar
-from radar.conectores import embrapii, finep
+from radar.conectores import embrapii, fapesb, finep
 from radar.deduplicar import juntar, marcar_parecidos
 from radar.modelo import atualizar_status, novo_registro
 from radar.util import BRASILIA, normalizar_url
@@ -157,6 +157,34 @@ class Embrapii(unittest.TestCase):
         r = self.converter(self.LINHA % "22/01/2027", "CHAMADA ENCERRADA")
         self.assertEqual(r["status"], "encerrado")
         self.assertTrue(r["conferir"])
+
+
+class Fapesb(unittest.TestCase):
+    def test_achar_prazo(self):
+        for texto, certa in (
+            ("Prazo para preenchimento da proposta Até 17h do dia 25/02/2027 "
+             "Prazo para encaminhamento de documentos 26/02/2027", "2027-02-25"),
+            ("Lançamento 15/12/2026 Data limite para envio de proposta 13/04/2027", "2027-04-13"),
+            ("Inscrições de 01/03/2027 a 05/04/2027", "2027-04-05"),
+            ("Envio de recurso administrativo até 17/03/2027", None),
+            ("Submissão das propostas (a confirmar)", None),
+            ("Início das inscrições 01/03/2027", None),
+            ("Submissão das propostas completas (2ª fase) encerrou-se em 21/04/2026", None),
+        ):
+            self.assertEqual(fapesb.achar_prazo(texto)[0], certa, texto)
+
+    def test_pagina_e_pdf_discordam(self):
+        hoje, avisos = "2026-12-23", []
+        self.assertEqual(fapesb.decidir_prazo(("2026-11-01", "a"), ("2027-01-10", "b"), hoje, avisos),
+                         (None, None))
+        self.assertEqual(len(avisos), 1)
+        r = fapesb.decidir_prazo(("2027-02-01", "a"), ("2027-01-10", "b"), hoje, avisos)
+        self.assertEqual(r[0], "2027-01-10")
+        self.assertEqual(fapesb.decidir_prazo((None, None), ("2027-01-10", "b"), hoje, [])[1], "b")
+
+    def test_data_de_inicio_com_ano_errado(self):
+        self.assertEqual(fapesb._publicacao({"criado": "2025-05-20", "inicio": "2026-05-19"}),
+                         "2025-05-20")
 
 
 class Falhas(unittest.TestCase):
