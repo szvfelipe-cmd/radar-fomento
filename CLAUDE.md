@@ -50,6 +50,14 @@ Atualize esta lista ao concluir cada etapa.
 - Há prazos intermediários só no texto (ex.: cadastro prévio).
 - As linhas permanentes de crédito não estão na API. Ficam em https://www.finep.gov.br/financiamento-via-credito. Falta decidir como incluir.
 
+## O que descobrimos da EMBRAPII (investigado em 23/12/2026; conector ainda não escrito)
+- Lista: usar https://embrapii.org.br/chamadas_publicas-sitemap.xml (36 chamadas). A página /transparencia/ mostra só 34 delas.
+- As chamadas não estão na API do WordPress. Ler a página HTML de cada uma: título no `h1`, texto em `div.chamadas-publicas-content`, publicação em `datePublished`.
+- O seletor também aparece no CSS da página. Buscar a `div`, não o nome solto.
+- Prazo: tabela "Cronograma", primeira linha de submissão ou envio (etapa 1). Há datas 05/03/2027, "12 de fevereiro 2027" e intervalos (vale a data final).
+- As chamadas de 2016 a 2022 foram todas republicadas no site em 10/2024: não usar essa data como publicação real. Muitas têm "RESULTADO FINAL" no título.
+- Dois tipos: credenciamento (público ICT) e projetos com empresas, como as "Chamadas Internas" Petrobras e GIZ, em que a Unidade Embrapii submete junto com empresas.
+
 ## Quem sou eu
 Sou engenheiro químico e trabalho com inovação na indústria. Não sou programador. Explique cada passo como se eu fosse iniciante, e me diga sempre o que eu devo fazer do meu lado (criar conta, colar chave, clicar em algo). Use frases curtas e diretas, em português.
 
