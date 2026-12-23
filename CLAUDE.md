@@ -81,6 +81,19 @@ Atualize esta lista ao concluir cada etapa.
 - Resultado publicado na página é sinal de que as inscrições acabaram.
 - Perfil: muita bolsa e apoio acadêmico. Editais para empresas existem (Centelha, subvenção), mas são minoria.
 
+## O que descobrimos do BNDES (investigado em 23/12/2026; conector ainda não escrito)
+- Não achamos um índice único nem API com as linhas atuais. A página "Financiamentos" monta a lista por JavaScript. A planilha de dados abertos (`politicas-operacionais`) está parada desde 07/10/2025: não usar.
+- Endereço das páginas: `https://www.bndes.gov.br/wps/portal/site/home?1dmy&urile=wcm%3apath%3a%2Fbndes_institucional%2Fhome%2F` + caminho codificado.
+- **Página inexistente devolve código 200 com a página inicial.** Conferir sempre o título; o da inicial é "BNDES - O banco nacional do desenvolvimento".
+- O site é lento e trava com acessos simultâneos. Acessar uma página por vez, com pausa.
+- Chamadas para fundos: índice em `mercado-de-capitais/fundos-de-investimentos/chamadas-publicas-para-fundos`, com "em andamento" e "encerradas". "Em andamento" não é confiável: as duas de 2026 já têm resultado. São para gestores de fundos, não para empresas.
+- FIP Conexões Startups e FIP IA também estão na FINEP: é a mesma chamada em duas fontes.
+- Linhas permanentes de interesse: `financiamentos/linhas-programas-fundos/` → `programa-bndes-mais-inovacao` (5 sublinhas), `fundo-clima/fundo-clima` (9 sublinhas), `bndes-funtec` (só cita parcerias em andamento, não um canal aberto).
+- Mais Inovação: a página avisa que pedidos com a taxa TR precisam ser aprovados até 31/12/2026 e que pode não haver recurso para todos. Rever a página em janeiro.
+- BNDES Garagem: a página da chamada ainda é a do ciclo 2024.
+- Chamada Rio Doce Participativo: prazo prorrogado para 29/01/2027. Tema social/territorial, fora do foco industrial.
+- Notícias em https://agenciadenoticias.bndes.gov.br/ (sem RSS no endereço testado) podem servir de alerta para chamadas novas.
+
 ## Quem sou eu
 Sou engenheiro químico e trabalho com inovação na indústria. Não sou programador. Explique cada passo como se eu fosse iniciante, e me diga sempre o que eu devo fazer do meu lado (criar conta, colar chave, clicar em algo). Use frases curtas e diretas, em português.
 
