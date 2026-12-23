@@ -274,6 +274,10 @@ class Bnb(unittest.TestCase):
         with self.assertRaises(RuntimeError):
             bnb.ler_lista("<html></html>")
 
+    def test_data_depois_de_apos_nao_prova_prazo(self):
+        self.assertEqual(confianca.ler_datas(
+            "as submissões de propostas às FAPs devem ocorrer após o encerramento da chamada geral (13 de abril de 2027)"), [])
+
 
 class Cnpq(unittest.TestCase):
     def pagina(self, corpo, titulo="Chamada CNPq Nº 7/2026 - Teste"):

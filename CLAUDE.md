@@ -45,6 +45,7 @@ Atualize esta lista ao concluir cada etapa.
 ## Selo de confiança (`radar/confianca.py`)
 - Roda depois da captura, sem IA. Procura o prazo de cada edital aberto num segundo documento oficial e grava `confianca`: "confirmado", "uma fonte só" ou "conferir", com a frase que prova em `confianca_prova`.
 - A data só conta se vier logo depois de algo como "envio da proposta". A mesma data pode estar no PDF por outro motivo (aconteceu no regulamento do SENAI). O lugar de onde o conector tirou o prazo não serve de segunda prova.
+- Data que vem depois de "após" não prova prazo (caso real: Marie Curie/FAPESB, corrigido em 23/12/2026).
 - Também grava `hora_limite`, `etapas_anteriores` e `alerta`. Caso real: na Proninc 2026 (prazo 14/01/2027), o cadastro obrigatório venceu em 17/11/2026.
 - Chamada sem prazo: "Resultado final/preliminar" publicado, ou envio vencido há mais de 180 dias no edital, prova que fechou (`encerrado_prova`).
 - `radar/conferidos.json`: conclusões feitas à mão sobre chamadas antigas sem prazo. Valem até o texto da fonte mudar (`hash_texto`). O painel não deve mostrar registros com `conferido`.

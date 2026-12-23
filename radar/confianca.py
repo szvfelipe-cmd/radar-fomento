@@ -52,6 +52,7 @@ ANTERIOR = re.compile(
 OUTRA_COISA = re.compile(
     r"resultado|recurso|divulga|homolog|impugna|julgamento|lançamento|disponibiliza|publicação"
     r"|contrataç|a partir d|prestaç|esclarecimento|vigência|avaliação|análise d|seleção d|início"
+    r"|\bapós\b|depois d"
     r"|segunda fase|2ª fase|etapa 2|segunda etapa|versões finais|lei n|decreto|resolução", re.I)
 HORA = re.compile(r"(?<!\d)(\d{1,2})\s*(?:h|:)\s*(\d\d)?", re.I)
 HORA_GERAL = re.compile(
