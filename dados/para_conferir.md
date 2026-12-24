@@ -1,6 +1,6 @@
 # O que conferir
 
-Atualizado em 23/12/2026. Este arquivo é refeito a cada captura.
+Atualizado em 24/12/2026. Este arquivo é refeito a cada captura.
 
 **24 de 25** editais abertos têm o prazo confirmado em dois lugares oficiais.
 
